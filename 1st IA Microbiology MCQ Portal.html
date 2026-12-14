@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1st IA Microbiology MCQ Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#0d9488',
+              600: '#0f766e',
+              700: '#115e59',
+              800: '#134e4a',
+              900: '#042f2e'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .opt-btn { transition: all 0.16s ease; }
+    .opt-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="microscope" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">1st IA Microbiology MCQ Portal</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">183 Syllabus-Filtered MCQs &bull; Gen Micro &bull; Immunology &bull; CVS</p>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1" aria-label="Portal views">
+        <button data-tab="practice" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Practice
+        </button>
+        <button data-tab="exam" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="timer" class="w-3.5 h-3.5"></i> Mock Test
+        </button>
+        <button data-tab="analytics" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Syllabus & Stats
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="header-score-pill" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-xs font-semibold">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          <span id="header-score-text">0 / 183</span>
+        </div>
+        <button id="theme-toggle" type="button" title="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Tabs -->
+    <div class="md:hidden border-t border-slate-100 dark:border-slate-800 px-3 py-2 flex gap-1.5 bg-white dark:bg-slate-900">
+      <button data-tab="practice" class="tab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1">
+        <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Practice
+      </button>
+      <button data-tab="exam" class="tab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1">
+        <i data-lucide="timer" class="w-3.5 h-3.5"></i> Mock Test
+      </button>
+      <button data-tab="analytics" class="tab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1">
+        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Stats
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- ==================== PRACTICE VIEW ==================== -->
+    <section id="view-practice" class="space-y-4">
+      <!-- Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+        <!-- Section Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="section-pills"></div>
+
+        <!-- Secondary Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div>
+            <label for="topic-select" class="sr-only">Topic</label>
+            <select id="topic-select" class="w-full text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+          </div>
+          <div>
+            <label for="status-select" class="sr-only">Status Filter</label>
+            <select id="status-select" class="w-full text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="all">All Statuses</option>
+              <option value="unanswered">Unanswered Only</option>
+              <option value="wrong">Incorrect / Review</option>
+              <option value="correct">Correct Only</option>
+              <option value="bookmarked">Bookmarked Only</option>
+            </select>
+          </div>
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="search-input" type="text" placeholder="Search questions or keywords..." class="w-full text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="shuffle-btn" type="button" class="flex-1 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle
+            </button>
+            <button id="view-mode-btn" type="button" class="flex-1 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
+              <i data-lucide="list" class="w-3.5 h-3.5"></i> <span id="view-mode-label">List View</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice Content Area -->
+      <div id="practice-empty" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-bold text-base">No matching questions</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Try clearing your search or changing the section/status filter.</p>
+        <button id="clear-filters-btn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition">Reset Filters</button>
+      </div>
+
+      <!-- Single Card Mode -->
+      <div id="practice-card-wrap" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+            <!-- Card Top Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-counter" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">1 / 183</span>
+                <span id="q-section-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800"></span>
+                <span id="q-topic-badge" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300"></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span id="q-pdf-ref" class="text-[11px] font-medium text-slate-400"></span>
+                <button id="bookmark-btn" type="button" title="Bookmark question (B)" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition">
+                  <i data-lucide="bookmark" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="q-text" class="text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-100"></h2>
+
+            <!-- Options -->
+            <div id="q-options" class="space-y-2.5"></div>
+
+            <!-- Explanation Box -->
+            <div id="q-explanation" class="hidden rounded-xl p-4 border text-sm leading-relaxed"></div>
+
+            <!-- Footer Controls -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button id="prev-q-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition flex items-center gap-1.5">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
+              </button>
+              <div class="flex items-center gap-2">
+                <button id="reveal-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/60 transition">
+                  Show Answer
+                </button>
+                <button id="next-q-btn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold disabled:opacity-40 transition flex items-center gap-1.5">
+                  Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center hidden sm:block">
+            Shortcuts: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">A</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">E</kbd> answer &bull; <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">←</kbd>/<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">→</kbd> navigate &bull; <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">B</kbd> bookmark
+          </p>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col max-h-[540px]">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question Palette</h3>
+            <span id="palette-summary" class="text-xs font-semibold text-teal-600 dark:text-teal-400"></span>
+          </div>
+          <div id="practice-palette" class="grid grid-cols-7 sm:grid-cols-10 lg:grid-cols-6 gap-1.5 overflow-y-auto pr-1 flex-1"></div>
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Correct</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Wrong</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Bookmarked</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- List View Mode -->
+      <div id="practice-list-wrap" class="hidden space-y-3"></div>
+    </section>
+
+    <!-- ==================== MOCK TEST VIEW ==================== -->
+    <section id="view-exam" class="hidden space-y-5">
+      <!-- Exam Setup Screen -->
+      <div id="exam-setup" class="max-w-2xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold">1st IA Timed Mock Test</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Simulate exam conditions with instant section-wise scoring and review.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="exam-section-select" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Syllabus Scope</label>
+            <select id="exam-section-select" class="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="All">Full 1st IA Syllabus (183 MCQs)</option>
+              <option value="General Microbiology">General Microbiology Only (69 MCQs)</option>
+              <option value="Immunology">Immunology Only (75 MCQs)</option>
+              <option value="CVS & Blood">CVS & Blood Syllabus Only (39 MCQs)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="exam-count-select" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Number of Questions</label>
+            <select id="exam-count-select" class="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="20">20 Questions (20 mins)</option>
+              <option value="30" selected>30 Questions (30 mins)</option>
+              <option value="50">50 Questions (45 mins)</option>
+              <option value="100">100 Questions (90 mins)</option>
+              <option value="999">All Questions in Scope</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+          <p class="font-semibold text-slate-800 dark:text-slate-200">Exam Rules:</p>
+          <p>&bull; +1 mark for each correct answer, no negative marking (standard MBBS IA pattern).</p>
+          <p>&bull; Flag questions for review and jump freely using the exam palette.</p>
+        </div>
+
+        <button id="start-exam-btn" type="button" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="play" class="w-4 h-4"></i> Start Mock Test
+        </button>
+      </div>
+
+      <!-- Active Exam Runner -->
+      <div id="exam-active" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span id="exam-progress-text" class="text-xs sm:text-sm font-bold">Q 1 / 30</span>
+            <span id="exam-answered-pill" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Answered: 0</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-mono text-sm font-bold border border-rose-200 dark:border-rose-900">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              <span id="exam-timer">30:00</span>
+            </div>
+            <button id="exam-submit-trigger" type="button" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">Submit Test</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="exam-q-section" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300"></span>
+                <span id="exam-q-topic" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></span>
+              </div>
+              <button id="exam-flag-btn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition flex items-center gap-1">
+                <i data-lucide="flag" class="w-3.5 h-3.5"></i> <span id="exam-flag-label">Mark for Review</span>
+              </button>
+            </div>
+            <h2 id="exam-q-text" class="text-base sm:text-lg font-semibold leading-relaxed"></h2>
+            <div id="exam-q-options" class="space-y-2.5"></div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <button id="exam-prev-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition">Previous</button>
+              <button id="exam-clear-btn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Clear Choice</button>
+              <button id="exam-next-btn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold disabled:opacity-40 transition">Next</button>
+            </div>
+          </div>
+
+          <aside class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col max-h-[480px]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Exam Palette</h3>
+            <div id="exam-palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 overflow-y-auto pr-1 flex-1"></div>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>Answered</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Flagged</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>Unanswered</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Exam Results Screen -->
+      <div id="exam-results" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Mock Test Completed</p>
+              <h2 id="exam-score-headline" class="text-2xl sm:text-3xl font-extrabold mt-1"></h2>
+              <p id="exam-score-sub" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="exam-new-btn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition">Take Another Test</button>
+            </div>
+          </div>
+
+          <div id="exam-section-breakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-base">Detailed Answer Review</h3>
+            <div class="flex gap-1.5">
+              <button data-review-filter="all" class="rev-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-teal-600 text-white">All</button>
+              <button data-review-filter="wrong" class="rev-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Incorrect / Skipped</button>
+            </div>
+          </div>
+          <div id="exam-review-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ANALYTICS & SYLLABUS VIEW ==================== -->
+    <section id="view-analytics" class="hidden space-y-5">
+      <!-- Top KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="analytics-kpis"></div>
+
+      <!-- Syllabus Transparency Banner -->
+      <div class="bg-teal-50/80 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 rounded-2xl p-4 text-xs sm:text-sm text-teal-900 dark:text-teal-200 space-y-1.5">
+        <div class="flex items-center gap-2 font-bold">
+          <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+          <span>1st IA Syllabus Filter Applied (183 MCQs Included)</span>
+        </div>
+        <p class="leading-relaxed">
+          Includes <strong>all 69 General Microbiology</strong> MCQs, <strong>all 75 Immunology</strong> MCQs, and <strong>39 CVS &amp; Blood</strong> MCQs strictly matching your syllabus (Infective Endocarditis, Sepsis, Acute Rheumatic Fever, Enteric Fever, HIV). <em>Note:</em> PUO has 0 MCQs in the uploaded PDF (only Long/Short notes), and non-syllabus CVS topics (Malaria, Rickettsia, Brucellosis, Leptospirosis, Lyme, Dengue/Arboviruses, Leishmaniasis, Filariasis, Systemic Mycoses) are excluded.
+        </p>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button id="practice-wrong-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Practice Wrong Answers
+          </button>
+          <button id="practice-bookmarks-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> Review Bookmarks
+          </button>
+        </div>
+        <button id="reset-progress-trigger" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold transition">
+          Reset All Progress
+        </button>
+      </div>
+
+      <!-- Topic Breakdown -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <h3 class="font-bold text-base">Chapter &amp; Topic Mastery</h3>
+        <div id="topic-mastery-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 id="modal-title" class="text-base font-bold"></h3>
+      <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex justify-end gap-2">
+        <button id="modal-cancel-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+        <button id="modal-confirm-btn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const QUESTIONS = [{"id": "GM-01", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q1", "question": "All of the following are Koch's postulates EXCEPT:", "options": ["The bacterium should be constantly associated with the lesions of the disease caused by it", "It should be possible to isolate the bacterium in pure culture from the lesions", "Inoculation of such pure cultures into suitable laboratory animals should reproduce the disease", "The bacterium need not be re-isolated from lesions produced in experimental animals"], "answer": 3, "explanation": "Koch's 4th postulate requires that the bacterium MUST be re-isolated in pure culture from the lesions produced in experimental animals."}, {"id": "GM-02", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q2", "question": "Which of the following organisms does not follow Koch's postulates?", "options": ["Mycobacterium leprae", "Escherichia coli", "Klebsiella species", "Staphylococcus aureus"], "answer": 0, "explanation": "Mycobacterium leprae cannot be grown on artificial cell-free culture media, so it does not fulfill Koch's postulates."}, {"id": "GM-03", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q3", "question": "Stanley B. Prusiner was awarded the Nobel prize for his discovery of:", "options": ["Prions", "Cell-mediated immunity", "Smallpox vaccine", "Penicillin"], "answer": 0, "explanation": "Stanley B. Prusiner won the 1997 Nobel Prize in Physiology or Medicine for discovering prions (infectious proteinaceous particles)."}, {"id": "GM-04", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q4", "question": "The first scientist to have observed bacteria using a single lens microscope is:", "options": ["Edward Jenner", "Antonie van Leeuwenhoek", "Alexander Fleming", "Louis Pasteur"], "answer": 1, "explanation": "Antonie van Leeuwenhoek first observed bacteria ('animalcules') using his handcrafted single-lens microscope."}, {"id": "GM-05", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q5", "question": "Who is the father of antiseptic surgery?", "options": ["Robert Koch", "Paul Ehrlich", "Joseph Lister", "Alexander Fleming"], "answer": 2, "explanation": "Joseph Lister introduced carbolic acid (phenol) antisepsis in surgical procedures, earning the title Father of Antiseptic Surgery."}, {"id": "GM-06", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q6", "question": "All of the following are contributions of Louis Pasteur EXCEPT:", "options": ["The introduction of sterilisation techniques", "The discovery of the vaccine for hydrophobia", "The introduction of antiseptic techniques in surgery", "The discovery of the principles of fermentation"], "answer": 2, "explanation": "Antiseptic techniques in surgery were introduced by Joseph Lister, not Louis Pasteur."}, {"id": "GM-07", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q7", "question": "The smallpox vaccine was discovered by:", "options": ["Edward Jenner", "Joseph Lister", "Niels Jerne", "Paul Ehrlich"], "answer": 0, "explanation": "Edward Jenner developed the first vaccine (against smallpox using cowpox virus) in 1796."}, {"id": "GM-08", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q8", "question": "Who is credited with the discovery of the electron microscope?", "options": ["Antonie V Leeuwenhoek", "Ernst Ruska", "Niels Jerne", "Frank Burnet"], "answer": 1, "explanation": "Ernst Ruska (with Max Knoll) developed the electron microscope and received the 1986 Nobel Prize in Physics."}, {"id": "GM-09", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q9", "question": "The first whole-genome sequence of a microbe was published in 1995. Which organism's genome was the first to be published in 1995?", "options": ["H. influenzae", "Staphylococcus aureus", "Streptococcus pyogenes", "Escherichia coli"], "answer": 0, "explanation": "Haemophilus influenzae Rd was the first free-living organism to have its entire genome sequenced (1995)."}, {"id": "GM-10", "section": "General Microbiology", "topic": "History & Scope of Microbiology", "pdfRef": "Sec A, Ch 1, Q10", "question": "Which of the following bacteria was discovered by Robert Koch?", "options": ["Mycobacterium leprae", "Vibrio cholerae", "Treponemes", "Clostridium tetani"], "answer": 1, "explanation": "Robert Koch discovered Bacillus anthracis, Mycobacterium tuberculosis, and Vibrio cholerae."}, {"id": "GM-11", "section": "General Microbiology", "topic": "Microscopy", "pdfRef": "Sec A, Microscopy, Q1", "question": "Which microscope is based on the principle that differences in the refractive indices of bacterial cells and the surrounding medium make them clearly visible?", "options": ["Dark-ground microscope", "Phase-contrast microscope", "Electron microscope", "Confocal microscope"], "answer": 1, "explanation": "Phase-contrast microscopy converts small differences in refractive index and cell thickness into visible differences in light intensity."}, {"id": "GM-12", "section": "General Microbiology", "topic": "Microscopy", "pdfRef": "Sec A, Microscopy, Q2", "question": "Resolving power of microscope depends upon:", "options": ["Focal length and aperture of eye lens", "Focal length and objective of eye lens", "Aperture of objective and eye lens", "Wave length of light illuminating the object"], "answer": 3, "explanation": "Resolution (d = 0.61λ / NA) depends on the wavelength of illuminating light (λ) and the numerical aperture (NA) of the objective lens."}, {"id": "GM-13", "section": "General Microbiology", "topic": "Microscopy", "pdfRef": "Sec A, Microscopy, Q3", "question": "The resolving power of light microscope:", "options": ["2mm", "0.2mm", "0.1mm", "1mm"], "answer": 1, "explanation": "PDF Key: 0.2mm (Note: Standard resolving power of a light microscope is 0.2 µm / 200 nm; the PDF prints 'mm' as a typo for 'µm')."}, {"id": "GM-14", "section": "General Microbiology", "topic": "Microscopy", "pdfRef": "Sec A, Microscopy, Q4", "question": "Which of the following microscopes is most useful for viewing the internal structures of an unstained specimen?", "options": ["Phase contrast", "Confocal", "Electron", "Any of the above"], "answer": 0, "explanation": "Phase-contrast microscopy visualizes internal organelles and structures of living, unstained cells."}, {"id": "GM-15", "section": "General Microbiology", "topic": "Microscopy", "pdfRef": "Sec A, Microscopy, Q5", "question": "Which of the following is true regarding fluorescence microscope?", "options": ["It uses light from a low intensity source to excite a fluorescent agent", "It uses light from a high intensity source to excite a fluorescent agent", "It can use both low as well as high intensity light", "It is not of much use in microbiology"], "answer": 1, "explanation": "Fluorescence microscopy uses a high-intensity UV/short-wavelength light source (e.g., mercury vapor lamp) to excite fluorochromes."}, {"id": "GM-16", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q1", "question": "All of the following statements are TRUE of the outer membrane layer of the gram-negative cell wall EXCEPT:", "options": ["It forms the outermost layer", "It is responsible for endotoxic activities", "It has receptors for some bacteriophages", "Porins in this layer serve as diffusion channels for small molecules"], "answer": 1, "explanation": "PDF Key: (b). Endotoxic activity specifically resides in the Lipid A component of lipopolysaccharide (LPS) anchored in the outer membrane."}, {"id": "GM-17", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q2", "question": "Peritrichous arrangement of flagella refers to:", "options": ["A single flagellum at one pole", "Flagella all around the cell", "Flagella at both poles", "Tufts of flagella at one pole"], "answer": 1, "explanation": "Peritrichous flagella are distributed over the entire surface of the bacterial cell (e.g., E. coli, Salmonella Typhi)."}, {"id": "GM-18", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q3", "question": "The organ of adhesion in bacteria is the:", "options": ["Flagellum", "Fimbria", "Capsule", "Mesosome"], "answer": 1, "explanation": "Fimbriae (common pili) are hair-like proteinaceous appendages that mediate bacterial adhesion to host surfaces."}, {"id": "GM-19", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q4", "question": "Bacteria that grow at temperatures below 20°C are called:", "options": ["Mesophiles", "Thermophiles", "Psychrophiles", "Capnophiles"], "answer": 2, "explanation": "Psychrophiles are cold-loving bacteria that grow optimally at temperatures below 20°C."}, {"id": "GM-20", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q5", "question": "All the following statements are TRUE about L-forms of bacteria EXCEPT that they:", "options": ["Are aberrant morphological forms", "Develop in the presence of penicillin", "Are always stable", "Are named after Lister Institute, London"], "answer": 2, "explanation": "L-forms are cell-wall-deficient variants that can be unstable (reverting to parent bacteria when the inducing agent is removed) or stable."}, {"id": "GM-21", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q6", "question": "All the following statements are TRUE about bacterial spores EXCEPT that:", "options": ["They are a method of reproduction", "They are resistant to desiccation", "They can be destroyed by autoclaving at 120°C for 15 minutes", "They are produced by the genus Bacillus"], "answer": 0, "explanation": "Bacterial endospores are a survival/resting mechanism under unfavorable conditions, NOT a method of reproduction (one cell forms one spore)."}, {"id": "GM-22", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q7", "question": "In which phase of bacterial growth does sporulation occur?", "options": ["Lag phase", "Log phase", "Stationary phase", "Phase of decline"], "answer": 2, "explanation": "Sporulation is triggered by nutrient depletion and accumulation of toxic metabolites during the stationary phase."}, {"id": "GM-23", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q8", "question": "Which of the following is an enrichment medium?", "options": ["Nutrient broth", "Tetrathionate broth", "Stuart's medium", "Thayer-Martin medium"], "answer": 1, "explanation": "Tetrathionate broth is a liquid enrichment medium used for isolating Salmonella from stool specimens."}, {"id": "GM-24", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q9", "question": "MacConkey agar is an example of:", "options": ["Differential medium", "Transport medium", "Enriched medium", "Anaerobic medium"], "answer": 0, "explanation": "MacConkey agar is a differential (and selective) medium that differentiates lactose fermenters (pink) from non-lactose fermenters (colorless)."}, {"id": "GM-25", "section": "General Microbiology", "topic": "Basic Concepts of Bacteriology", "pdfRef": "Sec A, Ch 3, Q10", "question": "All the following are enriched media EXCEPT:", "options": ["Loeffler's serum slope", "Blood agar", "Chocolate agar", "Nutrient agar"], "answer": 3, "explanation": "Nutrient agar is a simple/basal medium, whereas Blood agar, Chocolate agar, and Loeffler's serum slope are enriched media."}, {"id": "GM-26", "section": "General Microbiology", "topic": "Systematic Bacteriology", "pdfRef": "Sec A, Ch 4, Q1", "question": "Phenotypic classification refers to classification based on:", "options": ["Direct analysis of genes in microbes", "Chromosomal and extrachromosomal DNA analysis of microbes", "Expressed characteristics of microorganisms", "Nucleotide sequencing of microbes"], "answer": 2, "explanation": "Phenotypic classification groups organisms based on observable/expressed morphological, biochemical, and physiological traits."}, {"id": "GM-27", "section": "General Microbiology", "topic": "Systematic Bacteriology", "pdfRef": "Sec A, Ch 4, Q2", "question": "Incubation period refers to the time duration:", "options": ["Between entry of pathogen and exit of pathogen in body", "Between entry of pathogen in vector and entry in host", "Between entry of pathogen and manifestation of symptoms or signs in host", "Between entry of pathogen and its detection in host"], "answer": 2, "explanation": "Incubation period is the interval between exposure/entry of an infectious agent and the onset of the first clinical signs or symptoms."}, {"id": "GM-28", "section": "General Microbiology", "topic": "Systematic Bacteriology", "pdfRef": "Sec A, Ch 4, Q3", "question": "Which of the following is not a gram-positive coccus?", "options": ["Pneumococcus", "Meningococcus", "Enterococcus", "Staphylococcus"], "answer": 1, "explanation": "Meningococcus (Neisseria meningitidis) is a Gram-negative diplococcus."}, {"id": "GM-29", "section": "General Microbiology", "topic": "Systematic Bacteriology", "pdfRef": "Sec A, Ch 4, Q4", "question": "Microorganisms that fail to grow in the presence of as low as 0.03% O2 are called:", "options": ["Aerotolerant", "Obligate anaerobes", "Facultative anaerobes", "Facultative aerobes"], "answer": 1, "explanation": "Obligate (strict) anaerobes cannot tolerate oxygen and die or fail to grow even in trace O2 concentrations."}, {"id": "GM-30", "section": "General Microbiology", "topic": "Systematic Bacteriology", "pdfRef": "Sec A, Ch 4, Q5", "question": "Most enteric bacilli are motile. The one which is non-motile is:", "options": ["Salmonella", "E. coli", "Klebsiella", "Proteus"], "answer": 2, "explanation": "Klebsiella (along with Shigella) is a classic non-motile member of Enterobacteriaceae."}, {"id": "GM-31", "section": "General Microbiology", "topic": "Systematic Bacteriology", "pdfRef": "Sec A, Ch 4, Q6", "question": "The always pathogenic Enterobacteriaceae is:", "options": ["E. coli", "Klebsiella", "Shigella", "Yersinia"], "answer": 2, "explanation": "Shigella is strictly pathogenic and is not part of the normal intestinal commensal flora."}, {"id": "GM-32", "section": "General Microbiology", "topic": "Systematic Bacteriology", "pdfRef": "Sec A, Ch 4, Q7", "question": "Serotyping or antigenic typing of E. coli is based on:", "options": ["Somatic antigen O", "Flagellar antigen H", "Capsular antigen K", "All of these"], "answer": 3, "explanation": "E. coli serotyping uses somatic (O), capsular (K), and flagellar (H) antigens."}, {"id": "GM-33", "section": "General Microbiology", "topic": "Systematic Bacteriology", "pdfRef": "Sec A, Ch 4, Q8", "question": "The commonest culture media used for Leptospira is:", "options": ["Korthof's", "Stuart's", "Fletcher's", "EMJH"], "answer": 3, "explanation": "EMJH (Ellinghausen-McCullough-Johnson-Harris) medium is the most widely used culture medium for Leptospira."}, {"id": "GM-34", "section": "General Microbiology", "topic": "Systematic Bacteriology", "pdfRef": "Sec A, Ch 4, Q9", "question": "Which of the following is NOT a gram-positive bacillus?", "options": ["Staphylococcus", "Corynebacterium", "Bacillus", "Clostridium"], "answer": 0, "explanation": "Staphylococcus is a Gram-positive coccus (arranged in grape-like clusters), not a bacillus."}, {"id": "GM-35", "section": "General Microbiology", "topic": "Basic Concepts of Virology", "pdfRef": "Sec A, Ch 5, Q1", "question": "Which of the following virus is enveloped?", "options": ["Pox virus", "Herpes virus", "Adeno virus", "Parvovirus B19"], "answer": 2, "explanation": "PDF Key: (c) Adeno virus. (Note: Textbooks classify Herpesvirus and Poxvirus as enveloped DNA viruses, whereas Adenovirus and Parvovirus B19 are non-enveloped; the PDF highlights c)."}, {"id": "GM-36", "section": "General Microbiology", "topic": "Basic Concepts of Virology", "pdfRef": "Sec A, Ch 5, Q2", "question": "The largest virus in size:", "options": ["Herpes simplex virus", "Hepatitis B virus", "Pox virus", "Adenovirus"], "answer": 2, "explanation": "Poxviruses are the largest animal viruses (~300 × 240 × 100 nm), brick-shaped and barely visible under a light microscope."}, {"id": "GM-37", "section": "General Microbiology", "topic": "Basic Concepts of Virology", "pdfRef": "Sec A, Ch 5, Q3", "question": "Smallest virus in size:", "options": ["Picornavirus", "Parvovirus", "Hepatitis D virus", "Adenovirus"], "answer": 1, "explanation": "Parvovirus (~20 nm) is the smallest DNA virus (and smallest medically important virus)."}, {"id": "GM-38", "section": "General Microbiology", "topic": "Basic Concepts of Virology", "pdfRef": "Sec A, Ch 5, Q4", "question": "All of the following are RNA viruses EXCEPT:", "options": ["Adenovirus", "Enterovirus", "Coxsackievirus", "Hepatitis A virus"], "answer": 0, "explanation": "Adenovirus is a double-stranded DNA virus; Enterovirus, Coxsackievirus, and HAV are Picornaviruses (RNA viruses)."}, {"id": "GM-39", "section": "General Microbiology", "topic": "Basic Concepts of Virology", "pdfRef": "Sec A, Ch 5, Q5", "question": "Subunit vaccine is used for:", "options": ["Hepatitis A", "Hepatitis B", "Japanese B Encephalitis", "Mumps"], "answer": 1, "explanation": "The Hepatitis B vaccine is a recombinant subunit vaccine containing purified HBsAg."}, {"id": "GM-40", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q1", "question": "The rigidity of fungal cell walls is due to presence of:", "options": ["Protein", "Chitin", "Teichoic acid", "Lipopolysaccharide"], "answer": 1, "explanation": "Fungal cell walls derive structural rigidity primarily from chitin (along with glucans and mannans)."}, {"id": "GM-41", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q2", "question": "Which of the following is a subcutaneous mycosis?", "options": ["Favus", "Pityriasis versicolor", "Tinea capitis", "Chromomycosis"], "answer": 3, "explanation": "Chromomycosis (chromoblastomycosis) is a subcutaneous mycosis; Favus, Pityriasis versicolor, and Tinea capitis are superficial/cutaneous."}, {"id": "GM-42", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q3", "question": "Which of the following is a superficial fungal infection?", "options": ["Favus", "Pityriasis versicolor", "Tinea capitis", "Chromomycosis"], "answer": 1, "explanation": "Pityriasis (Tinea) versicolor, caused by Malassezia furfur, is a superficial mycosis limited to the stratum corneum."}, {"id": "GM-43", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q4", "question": "Which one of the following fungi is NOT a mould?", "options": ["Rhizopus", "Cryptococcus", "Aspergillus", "Penicillium"], "answer": 1, "explanation": "Cryptococcus neoformans is an encapsulated yeast, whereas Rhizopus, Aspergillus, and Penicillium are filamentous moulds."}, {"id": "GM-44", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q5", "question": "Which of the following is the morphological characteristic that refers to fungi imperfecti?", "options": ["Lack of cell wall", "Lack of septate hyphae", "Unidentified sexual phases", "Unidentified microconidia"], "answer": 2, "explanation": "Fungi imperfecti (Deuteromycetes) are fungi whose sexual reproductive phase (teleomorph) has not been identified."}, {"id": "GM-45", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q6", "question": "Which of the following is correct regarding Sabouraud dextrose agar?", "options": ["Yeast do not grow on this medium", "It has a high concentration of either glucose or maltose", "The pH of the medium is high (8.4)", "It is prepared in petri dishes"], "answer": 1, "explanation": "SDA contains a high concentration of dextrose/glucose (4%) and an acidic pH (~5.6), which favors fungi and inhibits most bacteria."}, {"id": "GM-46", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q7", "question": "A fungus was isolated from a CSF specimen. It grew at 25°C and 37°C, showed only budding yeast cells and no pseudohyphae, chlamydospores or arthroconidia. It is an example for:", "options": ["Yeast", "Yeast like fungus", "Mold", "Dimorphic fungus"], "answer": 3, "explanation": "PDF Key: (d) Dimorphic fungus. (Note: Clinically, a CSF fungus growing as budding yeast at BOTH 25°C and 37°C without pseudohyphae describes a true Yeast like Cryptococcus neoformans; dimorphic fungi grow as mold at 25°C and yeast at 37°C)."}, {"id": "GM-47", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q8", "question": "Which stain can be used to visualise fungi from culture?", "options": ["Lactophenol cotton blue", "KOH", "ZN stain", "Methenamine silver stain"], "answer": 0, "explanation": "Lactophenol cotton blue (LPCB) mount is the standard stain used to examine fungal morphology from culture growths."}, {"id": "GM-48", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q9", "question": "In a patient with brain abscess serum β-d-glucan assay was positive. This indicates that infection is caused by:", "options": ["Staphylococcus", "Aspergillus", "Mycobacterium", "Entamoeba histolytica"], "answer": 1, "explanation": "1,3-β-D-glucan is a pan-fungal cell wall biomarker positive in invasive fungal infections such as Aspergillus and Candida."}, {"id": "GM-49", "section": "General Microbiology", "topic": "Basic Concepts of Mycology", "pdfRef": "Sec A, Ch 6, Q10", "question": "An elderly diabetic lady is admitted to the ICU for multi organ failure. Her blood culture bottles are flagged positive on second day. Gram stain of positive blood culture showed gram positive budding yeast cells. The test that can identify the organism most accurately and quickly is:", "options": ["PCR", "Automated identification method-Vitek", "Chromagar", "MALDITOF"], "answer": 2, "explanation": "PDF Key: (c) Chromagar. (Note: MALDI-TOF MS is also widely recognized as the fastest automated ID method in modern labs, while the PDF highlights Chromagar)."}, {"id": "GM-50", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q1", "question": "A previously healthy lady presented with frequent watery stools for 2 days. Considering parasitic intestinal infection, useful investigations here would be all, EXCEPT:", "options": ["Saline wet mount to demonstrate trophozoites", "Saline wet mount to demonstrate larvae", "Gram stain to demonstrate cysts", "Modified acid fast stain to demonstrate oocysts"], "answer": 2, "explanation": "Iodine wet mount (not Gram stain) is used to demonstrate protozoan cysts in stool."}, {"id": "GM-51", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q2", "question": "A 5 year old boy passed a worm in his stool. It was whitish measuring 15cm, had a cylindrical body and was motile. The organism is likely to be:", "options": ["Protozoan parasite", "Trematode", "Cestode", "Nematode"], "answer": 3, "explanation": "Nematodes (roundworms, e.g., Ascaris lumbricoides) are elongated, unsegmented, and cylindrical in shape."}, {"id": "GM-52", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q3", "question": "An organism that cannot exist without a host under any circumstance is known as:", "options": ["Obligate parasite", "Facultative parasite", "Ectoparasite", "Endoparasite"], "answer": 0, "explanation": "An obligate parasite depends completely on its host for survival and cannot complete its life cycle independently."}, {"id": "GM-53", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q4", "question": "Which statement is an accurate description of paratenic host?", "options": ["It is a host in which the adult stage of the parasite lives", "A host that harbours the larval stage of the parasite", "Host harbours the parasite and also acts as a source of infection", "Host acts as a transport or carrier host as the parasite is unable to develop further in this host"], "answer": 3, "explanation": "A paratenic (transport) host harbors a parasite without any further development, maintaining viability until transferred to a definitive host."}, {"id": "GM-54", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q5", "question": "Which of the following is a nematode?", "options": ["Hymenolepis diminuta", "Loa loa", "Fasciola hepatica", "Paragonimus"], "answer": 1, "explanation": "Loa loa (African eye worm) is a filarial nematode; H. diminuta is a cestode, and Fasciola/Paragonimus are trematodes."}, {"id": "GM-55", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q6", "question": "In which of the following worm does the infection occur by piercing of intact skin by filiform larval forms?", "options": ["Ancylostoma duodenale", "Ascaris lumbricoides", "Echinococcus granulosus", "Trichinella spiralis"], "answer": 0, "explanation": "Hookworm (Ancylostoma duodenale) infects humans when filariform (L3) larvae penetrate intact skin (usually bare feet)."}, {"id": "GM-56", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q7", "question": "Vertical transmission is seen in:", "options": ["Toxoplasma gondii", "Trichomonas vaginalis", "Trichinella spiralis", "None of the above"], "answer": 0, "explanation": "Toxoplasma gondii is a classic TORCH pathogen transmitted transplacentally (vertically) from mother to fetus."}, {"id": "GM-57", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q8", "question": "NIH swab is used for diagnosis of:", "options": ["Pinworm", "Hookworm", "Whipworm", "Roundworm"], "answer": 0, "explanation": "The NIH cellophane swab collects perianal eggs of Enterobius vermicularis (pinworm)."}, {"id": "GM-58", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q9", "question": "Modified acid-fast staining technique is used to visualise the oocyst of:", "options": ["Cryptosporidium", "Cystoisospora", "Cyclospora", "All of the above"], "answer": 3, "explanation": "All three coccidian intestinal parasites (Cryptosporidium, Cystoisospora, and Cyclospora) have acid-fast oocysts."}, {"id": "GM-59", "section": "General Microbiology", "topic": "Basic Concepts of Medical Parasitology", "pdfRef": "Sec A, Ch 7, Q10", "question": "Novy, Nicoll and McNeal (NNN) medium:", "options": ["Is used for the growth of Plasmodium species", "It has one part of defibrinated rabbit blood and one part salt agar", "It is poured in petri dishes", "The promastigotes transform into amastigote forms within 4 weeks"], "answer": 1, "explanation": "NNN medium (used for Leishmania and Trypanosoma cruzi) consists of defibrinated rabbit blood and salt agar in screw-capped tubes/slopes."}, {"id": "GM-60", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q1", "question": "Transfer of DNA from one bacterium to another by a bacteriophage is called:", "options": ["Conjugation", "Transduction", "Transformation", "Transposition"], "answer": 1, "explanation": "Transduction is bacteriophage-mediated transfer of bacterial DNA from a donor to a recipient cell."}, {"id": "GM-61", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q2", "question": "Which of the following is responsible for the transfer of drug resistance in bacteria?", "options": ["Colicinogenic factor", "Resistance transfer factor", "F factor", "None of these"], "answer": 1, "explanation": "R plasmids consist of Resistance Transfer Factor (RTF, responsible for conjugative transfer) plus resistance determinants (r)."}, {"id": "GM-62", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q3", "question": "Transfer of genetic information through free DNA is called:", "options": ["Transformation", "Transduction", "Conjugation", "Lysogenic conversion"], "answer": 0, "explanation": "Transformation is the uptake of naked/free DNA from the surrounding environment by a competent bacterium."}, {"id": "GM-63", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q4", "question": "Northern blotting is used for the analysis of:", "options": ["DNA", "RNA", "Proteins", "All of these"], "answer": 1, "explanation": "Mnemonic SNoW DRoP: Southern = DNA, Northern = RNA, Western = Protein."}, {"id": "GM-64", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q5", "question": "Which of the following is NOT TRUE regarding bacterial plasmids?", "options": ["They are extrachromosomal", "They are eliminated by treating with radiation", "They cannot replicate independently", "They are not essential for bacterial life"], "answer": 2, "explanation": "Plasmids are autonomous extrachromosomal circular dsDNA molecules that CAN replicate independently of the bacterial chromosome."}, {"id": "GM-65", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q6", "question": "Jumping genes are:", "options": ["Episomes", "Plasmids", "Transposons", "Transfer factor"], "answer": 2, "explanation": "Transposons are mobile genetic elements ('jumping genes') capable of moving between chromosomes and plasmids."}, {"id": "GM-66", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q7", "question": "The technique for identifying DNA fragments by DNA-DNA hybridisation is:", "options": ["Northern blotting", "Southern blotting", "Eastern blotting", "Western blotting"], "answer": 1, "explanation": "Southern blotting detects specific DNA sequences using labeled complementary DNA probes."}, {"id": "GM-67", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q8", "question": "The procedure of Southern blotting is:", "options": ["Fragmentation → gel electrophoresis → blotting → hybridisation", "Gel electrophoresis → fragmentation → blotting → hybridisation", "Fragmentation → gel electrophoresis → hybridisation → blotting", "Fragmentation → blotting → gel electrophoresis → hybridization"], "answer": 0, "explanation": "DNA is first fragmented by restriction enzymes, separated by gel electrophoresis, blotted onto a nitrocellulose/nylon membrane, and then hybridized with a probe."}, {"id": "GM-68", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q9", "question": "Identify the correct sequence of steps involved in polymerase chain reaction (PCR):", "options": ["Extraction, denaturation, annealing, extension", "Denaturation, extraction, extension, annealing", "Extension, annealing, denaturation, extraction", "Annealing, extraction, denaturation, extension"], "answer": 0, "explanation": "PCR begins with DNA extraction followed by cyclic Denaturation (~95°C), Primer Annealing (~55°C), and Extension (~72°C)."}, {"id": "GM-69", "section": "General Microbiology", "topic": "Bacterial Genetics", "pdfRef": "Sec A, Ch 8, Q10", "question": "PCR in which a second set of specific primers is used is:", "options": ["Nested PCR", "Hot-start PCR", "High-fidelity PCR", "Arbitrary primed PCR"], "answer": 0, "explanation": "Nested PCR uses two sequential sets of primers (outer and inner) to dramatically increase sensitivity and specificity."}, {"id": "IM-01", "section": "Immunology", "topic": "Immunological Mechanisms in Health", "pdfRef": "Sec B, Immunity, Q1", "question": "Which of the following statements is TRUE regarding passive immunity?", "options": ["Confers immediate immunity", "Host immune system takes part", "Negative phase occurs", "Induced by infection"], "answer": 0, "explanation": "Passive immunity transfers preformed antibodies, providing immediate protection with no lag phase and no immunological memory."}, {"id": "IM-02", "section": "Immunology", "topic": "Immunological Mechanisms in Health", "pdfRef": "Sec B, Immunity, Q2", "question": "All the following statements are TRUE regarding the functions of the thymus EXCEPT:", "options": ["The thymus produces thymic lymphocytes", "The thymus reaches its maximal relative size just before birth", "The thymus functions best after puberty", "The thymus is the main site of lymphocyte proliferation"], "answer": 2, "explanation": "The thymus is most active in fetal life and early childhood and undergoes progressive involution (atrophy) after puberty."}, {"id": "IM-03", "section": "Immunology", "topic": "Immunological Mechanisms in Health", "pdfRef": "Sec B, Immunity, Q3", "question": "Toll-like receptors (TLRs) are:", "options": ["Transmembrane receptors present on macrophages and dendritic cells", "Present on the surface of phagocytes to bind to mannose-rich glycans", "Nucleotide-binding oligomerisation domain like receptors to recognise intracellular bacterial cell products", "Molecules that bind to the surface of microbes"], "answer": 0, "explanation": "TLRs are pattern recognition receptors (transmembrane proteins on macrophages, dendritic cells, etc.) that recognize PAMPs."}, {"id": "IM-04", "section": "Immunology", "topic": "Immunological Mechanisms in Health", "pdfRef": "Sec B, Immunity, Q4", "question": "Which is not a macrophage?", "options": ["Monocyte", "Microglia", "Kupffer cells", "Lymphocytes"], "answer": 3, "explanation": "Lymphocytes (B, T, NK cells) belong to the lymphoid lineage, whereas monocytes, microglia, and Kupffer cells belong to the mononuclear phagocyte system."}, {"id": "IM-05", "section": "Immunology", "topic": "Immunological Mechanisms in Health", "pdfRef": "Sec B, Immunity, Q5", "question": "Defective phagocytosis results in the following condition:", "options": ["Chronic granulomatous disease", "DiGeorge syndrome", "Chediak-Higashi syndrome", "Common variable immunodeficiency"], "answer": 2, "explanation": "PDF Key: (c) Chediak-Higashi syndrome (defective phagolysosome fusion). Note: CGD is also a phagocyte intracellular killing defect."}, {"id": "IM-06", "section": "Immunology", "topic": "Antigen", "pdfRef": "Sec B, Antigen, Q1", "question": "All the following statements are TRUE regarding haptens EXCEPT:", "options": ["They require additional carrier proteins", "Simple haptens have only one antibody binding site", "Complex haptens are non-precipitating", "Simple haptens can inhibit precipitation"], "answer": 2, "explanation": "Complex haptens are polyvalent and CAN precipitate with specific antibodies, whereas simple (univalent) haptens are non-precipitating."}, {"id": "IM-07", "section": "Immunology", "topic": "Antigen", "pdfRef": "Sec B, Antigen, Q2", "question": "Conformational epitope is:", "options": ["A product of a linear peptide sequence", "Produced by different sites of the peptide chain", "Recognised by T cells", "Also called sequential epitope"], "answer": 1, "explanation": "Conformational epitopes are formed by non-contiguous amino acid residues brought together by 3D protein folding (recognized by B cells)."}, {"id": "IM-08", "section": "Immunology", "topic": "Antigen", "pdfRef": "Sec B, Antigen, Q3", "question": "Which of the following is most immunogenic?", "options": ["Proteins", "Lipids", "Polysaccharides", "Monosaccharides"], "answer": 0, "explanation": "Proteins are the most potent immunogens due to their high molecular weight and complex structural diversity."}, {"id": "IM-09", "section": "Immunology", "topic": "Antigen", "pdfRef": "Sec B, Antigen, Q4", "question": "The main aim of an adjuvant is to increase:", "options": ["Distribution", "Absorption", "Antigenicity", "Metabolism"], "answer": 2, "explanation": "Adjuvants (e.g., alum) enhance the immunogenicity/antigenicity of an antigen when mixed with it."}, {"id": "IM-10", "section": "Immunology", "topic": "Antigen", "pdfRef": "Sec B, Antigen, Q5", "question": "Isospecificity depends on:", "options": ["Antigens present in some members of the same species", "Antigens present in all members of the same species", "Closely related antigens in biologically different species", "Self-antigens that are not ordinarily antigenic"], "answer": 0, "explanation": "Isoantigens (alloantigens, such as ABO blood group antigens) are present in some, but not all, members of the same species."}, {"id": "IM-11", "section": "Immunology", "topic": "Antibody", "pdfRef": "Sec B, Antibody, Q1", "question": "A single Ig molecule contains:", "options": ["1 light chain, 1 heavy chain", "2 light chains, 1 heavy chain", "2 light chains, 2 heavy chains", "1 light chain, 2 heavy chains"], "answer": 2, "explanation": "A basic immunoglobulin monomer is a Y-shaped glycoprotein made of 2 identical heavy (H) chains and 2 identical light (L) chains."}, {"id": "IM-12", "section": "Immunology", "topic": "Antibody", "pdfRef": "Sec B, Antibody, Q2", "question": "The earliest immunoglobulin synthesised by the fetus is:", "options": ["IgG", "IgA", "IgE", "IgM"], "answer": 3, "explanation": "IgM is the first immunoglobulin synthesized by the fetus (around 20 weeks of gestation) and does not cross the placenta."}, {"id": "IM-13", "section": "Immunology", "topic": "Antibody", "pdfRef": "Sec B, Antibody, Q3", "question": "The antigen combining site present on the antibody molecule is called:", "options": ["Epitope", "Paratope", "Hapten", "Carrier protein"], "answer": 1, "explanation": "The paratope (on the Fab variable region of an antibody) binds specifically to the epitope (on the antigen)."}, {"id": "IM-14", "section": "Immunology", "topic": "Antibody", "pdfRef": "Sec B, Antibody, Q4", "question": "Which of the Igs is normally transported across the placenta?", "options": ["IgA", "IgM", "IgG", "IgE"], "answer": 2, "explanation": "IgG is the only immunoglobulin class that crosses the human placenta (providing natural passive immunity to the newborn)."}, {"id": "IM-15", "section": "Immunology", "topic": "Antibody", "pdfRef": "Sec B, Antibody, Q5", "question": "All the following statements are TRUE regarding IgA EXCEPT:", "options": ["Has a monomeric structure", "Molecular weight is 400,000 kDa", "Glycopeptide bond", "Protects against poliovirus"], "answer": 0, "explanation": "Secretory IgA (sIgA) in mucosal secretions exists predominantly as a dimer (MW ~400 kDa) linked by a J chain and secretory component."}, {"id": "IM-16", "section": "Immunology", "topic": "Antibody", "pdfRef": "Sec B, Antibody, Q6", "question": "Which Ig class is involved in type I hypersensitivity?", "options": ["IgA", "IgE", "IgM", "IgG"], "answer": 1, "explanation": "IgE (reaginic antibody) binds to FcεRI on mast cells and basophils to mediate Type I (immediate/anaphylactic) hypersensitivity."}, {"id": "IM-17", "section": "Immunology", "topic": "Antibody", "pdfRef": "Sec B, Antibody, Q7", "question": "Which Ig class has the maximum intravascular distribution?", "options": ["IgA", "IgG", "IgE", "IgM"], "answer": 3, "explanation": "Because IgM is a large pentamer (MW ~900 kDa), about 80% of it remains confined to the intravascular compartment."}, {"id": "IM-18", "section": "Immunology", "topic": "Antibody", "pdfRef": "Sec B, Antibody, Q8", "question": "Which of the following Igs is heat-labile?", "options": ["IgA", "IgE", "IgD", "IgM"], "answer": 1, "explanation": "IgE is uniquely heat-labile and is inactivated by heating at 56°C for 1 hour."}, {"id": "IM-19", "section": "Immunology", "topic": "Antibody", "pdfRef": "Sec B, Antibody, Q9", "question": "B cell receptors are constituted by:", "options": ["IgG and IgM", "IgE and IgM", "IgD and IgG", "IgM and IgD"], "answer": 3, "explanation": "Mature naive B cells co-express membrane-bound monomeric IgM and IgD as their B-cell antigen receptors (BCR)."}, {"id": "IM-20", "section": "Immunology", "topic": "Antigen-Antibody Reactions", "pdfRef": "Sec B, Ag-Ab, Q1", "question": "All the following forces are involved in antigen-antibody reactions EXCEPT:", "options": ["Van der Waals forces", "Electrostatic bond", "Hydrogen bond", "Covalent bond"], "answer": 3, "explanation": "Antigen-antibody binding is reversible and relies on non-covalent forces (hydrogen bonds, ionic/electrostatic, hydrophobic, and van der Waals) — never covalent bonds."}, {"id": "IM-21", "section": "Immunology", "topic": "Antigen-Antibody Reactions", "pdfRef": "Sec B, Ag-Ab, Q2", "question": "Avidity is highest in:", "options": ["IgA", "IgM", "IgG", "IgE"], "answer": 1, "explanation": "Pentameric IgM has 10 antigen-binding sites (highest valency), giving it the highest overall binding strength (avidity)."}, {"id": "IM-22", "section": "Immunology", "topic": "Antigen-Antibody Reactions", "pdfRef": "Sec B, Ag-Ab, Q3", "question": "Prozone phenomenon is due to:", "options": ["Antigen excess", "Antibody excess", "Both antigen and antibody excess", "None of these"], "answer": 1, "explanation": "Prozone phenomenon is a false-negative reaction caused by excess antibody preventing proper lattice formation (resolved by diluting the serum)."}, {"id": "IM-23", "section": "Immunology", "topic": "Antigen-Antibody Reactions", "pdfRef": "Sec B, Ag-Ab, Q4", "question": "All the following are TRUE about precipitation reactions EXCEPT:", "options": ["Reaction of soluble antigen with antibody", "Very sensitive for the detection of antigens", "Elek test is an example", "Coombs test is an example"], "answer": 3, "explanation": "Coombs (antiglobulin) test is an agglutination reaction (using particulate RBCs), not a precipitation reaction."}, {"id": "IM-24", "section": "Immunology", "topic": "Antigen-Antibody Reactions", "pdfRef": "Sec B, Ag-Ab, Q5", "question": "A 25-year-old man with a history of multiple sexual partners is admitted with unexplained fever, loss of weight and persistent diarrhea for the past 6 months. His blood is drawn after counselling to detect antibody against HIV. The laboratory will test using ELISA. Which of the following statements is true regarding ELISA?", "options": ["It uses horseradish peroxidase as the substrate", "It is performed in a microtiter plate having 46 wells", "Direct ELISA is used for detecting antibody in test serum", "Indirect ELISA can be used to detect both antigen and antibody in serum"], "answer": 3, "explanation": "PDF Key: (d). Horseradish peroxidase is an enzyme (not substrate), plates have 96 wells (not 46), and Direct ELISA detects antigen (not antibody)."}, {"id": "IM-25", "section": "Immunology", "topic": "Antigen-Antibody Reactions", "pdfRef": "Sec B, Ag-Ab, Q6", "question": "Rose-Waaler test is an example of:", "options": ["Latex agglutination test", "Reversed passive agglutination", "Passive hemagglutination", "Co-agglutination test"], "answer": 2, "explanation": "The Rose-Waaler test (for rheumatoid factor) is a classic passive hemagglutination test using sheep RBCs coated with rabbit IgG."}, {"id": "IM-26", "section": "Immunology", "topic": "Antigen-Antibody Reactions", "pdfRef": "Sec B, Ag-Ab, Q7", "question": "Chemiluminescence refers to a clinical reaction emitting energy in the form of:", "options": ["Electric current", "Chemical reaction", "Photons", "Ionising radiation"], "answer": 1, "explanation": "PDF Key: (b) Chemical reaction. (Note: Chemiluminescence emits light energy in the form of photons from a chemical reaction; the PDF highlights b)."}, {"id": "IM-27", "section": "Immunology", "topic": "Antigen-Antibody Reactions", "pdfRef": "Sec B, Ag-Ab, Q8", "question": "Widal test is a type of:", "options": ["Precipitation reaction", "Agglutination reaction", "Neutralisation test", "Complement fixation test"], "answer": 1, "explanation": "Widal test is a tube agglutination test detecting antibodies against Salmonella Typhi O and H antigens."}, {"id": "IM-28", "section": "Immunology", "topic": "Antigen-Antibody Reactions", "pdfRef": "Sec B, Ag-Ab, Q9", "question": "Which of the following is the correct flow diagram to depict the principle of ELISA?", "options": ["Ag-Ab complex-enzyme + substrate----->activates chromogen----->colour change---->detection by spectrophotometry", "Ag-Ab + substrate---->activates enzyme-chromogen----->colour change---->detection by spectrophotometry", "Ag-Ab complex-substrate----->activates enzyme---->add chromogen----->colour change---->detection by spectrophotometry", "Ag-Ab complex-enzyme----->activates chromogen----->colour change---->detection by spectrophotometry"], "answer": 0, "explanation": "In ELISA, the enzyme conjugated to the Ag-Ab complex acts on the added substrate to activate the chromogen, producing a color change measured by spectrophotometry."}, {"id": "IM-29", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q1", "question": "All the statements are TRUE regarding classical pathway EXCEPT:", "options": ["Activated by antigen-antibody complex", "Calcium ions are required for activation", "C3 convertase has C4b2b", "C5 convertase has C4b2a3b"], "answer": 2, "explanation": "In older/Indian textbook nomenclature (Apurba Sastry / Ananthanarayan), classical C3 convertase is written as C4b2a (and C5 convertase as C4b2a3b), making C4b2b the EXCEPT option here."}, {"id": "IM-30", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q2", "question": "Individuals are more prone to gonococcal infection if there is a deficiency of:", "options": ["C1 inhibitor", "C1 and C2", "C5-C8", "C3b inactivator"], "answer": 2, "explanation": "Deficiency of terminal complement components (C5–C8, Membrane Attack Complex) predisposes to recurrent/disseminated Neisseria (gonococcal and meningococcal) infections."}, {"id": "IM-31", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q3", "question": "Which of the following is an activator of the alternate pathway?", "options": ["DNA", "C-reactive protein", "Bacterial endotoxins", "Trypsin-like enzymes"], "answer": 2, "explanation": "Bacterial endotoxins (LPS), yeast zymosan, and IgA aggregates activate the alternative complement pathway directly without antibodies."}, {"id": "IM-32", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q4", "question": "In the alternate pathway, C3 pro-activator is:", "options": ["Factor D", "Factor 1", "Factor H", "Factor B"], "answer": 3, "explanation": "Factor B is also known as C3 proactivator; when cleaved by Factor D, it forms Bb which combines with C3b to form C3bBb."}, {"id": "IM-33", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q5", "question": "Biosynthesis of complements takes place at the following sites in the body EXCEPT:", "options": ["Macrophages", "Spleen", "Liver", "Bone marrow"], "answer": 3, "explanation": "Most complement proteins are synthesized in the liver, with contributions from macrophages, spleen, and intestinal epithelium — not bone marrow."}, {"id": "IM-34", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q6", "question": "Which among the following is not a function of complement?", "options": ["Phagocytosis", "Inflammatory response", "Antigen presentation", "Immune clearance"], "answer": 2, "explanation": "Complement mediates cytolysis (MAC), opsonization/phagocytosis (C3b), inflammation (C3a, C5a), and immune complex clearance — not antigen presentation."}, {"id": "IM-35", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q7", "question": "Which of the following acts as an inhibitor of complement?", "options": ["Factor P", "Factor H", "C4 binding protein", "Anaphylatoxin inactivator"], "answer": 0, "explanation": "PDF Key: (a) Factor P. (Note: Factor P/Properdin is actually a positive regulator/stabilizer of the alternative pathway, whereas Factor H, C4BP, and anaphylatoxin inactivator are inhibitors — the question likely omitted 'NOT')."}, {"id": "IM-36", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q8", "question": "Collagen vascular diseases are associated with the deficiency of:", "options": ["C1, C2, C3", "C1, C2, C4", "C1, C5, C8", "C2, C3, C4"], "answer": 2, "explanation": "PDF Key: (c) C1, C5, C8. (Note: Classical early complement deficiencies C1, C2, C4 are most famously linked with SLE/collagen vascular diseases; the PDF highlights c)."}, {"id": "IM-37", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q9", "question": "A 7-year-old boy presents with disseminated Neisseria infection. His other parameters are normal but the pediatrician suspects complement deficiency. Such infection is commonly associated with deficiency of:", "options": ["Properdin", "Factor D", "C1 inhibitory deficiency", "Membrane attack complex"], "answer": 3, "explanation": "Disseminated Neisseria infections are classically associated with deficiencies in Membrane Attack Complex (MAC: C5–C9) components."}, {"id": "IM-38", "section": "Immunology", "topic": "Complement", "pdfRef": "Sec B, Complement, Q10", "question": "The membrane attack complex consists of:", "options": ["Colicins", "C3b3b,Bb", "C5b,6,7,8,9", "Properdin"], "answer": 2, "explanation": "The Membrane Attack Complex (MAC) is composed of C5b, C6, C7, C8, and polymerized C9, forming a lytic pore in the target membrane."}, {"id": "IM-39", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q1", "question": "Which of the following is the function of antibody-mediated immunity?", "options": ["Immunological surveillance", "Graft-versus-host reaction", "Protection against fungi", "Extracellular bacterial pathogens"], "answer": 3, "explanation": "Humoral (antibody-mediated) immunity primarily defends against extracellular bacteria and their toxins, whereas CMI handles intracellular pathogens, fungi, tumors, and grafts."}, {"id": "IM-40", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q2", "question": "Which among the following is TRUE of primary immune response?", "options": ["It is carried out by memory B cells", "The predominant antibody is IgG", "Peak response is in 3-5 days", "A high dose of antigen is required"], "answer": 3, "explanation": "Primary immune response requires a higher antigen dose, has a longer lag phase, and produces predominantly IgM (unlike secondary response which is rapid, memory-B-cell driven, and predominantly IgG)."}, {"id": "IM-41", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q3", "question": "Which of the following statements is TRUE for optimal antibody production?", "options": ["Large particulate antigens should be administered in tissues", "IgA production is better when antigens are administered parentally", "Antibody production increases with increase in dosage", "Simultaneous administration of multiple antigens has no effect"], "answer": 0, "explanation": "Particulate antigens administered into tissues (e.g., subcutaneous/intramuscular) are better captured by local APCs and lymph nodes for optimal antibody response."}, {"id": "IM-42", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q4", "question": "IL-1 produces:", "options": ["T lymphocyte activation", "Delayed wound healing", "Increased pain perception", "Decreased PMN release from the bone marrow"], "answer": 0, "explanation": "IL-1 (produced by macrophages) acts as a key pro-inflammatory cytokine, endogenous pyrogen, and co-stimulator for T lymphocyte activation."}, {"id": "IM-43", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q5", "question": "IL-4 is primarily produced by:", "options": ["Macrophages", "B cells", "T cells", "Fibroblasts"], "answer": 2, "explanation": "IL-4 is primarily secreted by Th2 helper T cells and promotes B-cell class switching to IgE."}, {"id": "IM-44", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q6", "question": "Which of the following is a pro-inflammatory marker?", "options": ["IL-4", "IL-9", "IL-11", "IL-17"], "answer": 3, "explanation": "IL-17 (secreted by Th17 cells) is a potent pro-inflammatory cytokine that recruits neutrophils to sites of infection."}, {"id": "IM-45", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q7", "question": "Which of the following is an important endogenous pyrogen?", "options": ["IL-1", "IL-2", "IL-3", "IL-4"], "answer": 0, "explanation": "IL-1 (along with TNF-α and IL-6) acts on the hypothalamus to induce fever (endogenous pyrogen)."}, {"id": "IM-46", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q8", "question": "Cytokines are:", "options": ["Hormone-like substances, that are active even at minute concentrations", "They are produced by endocrine glands", "Regulated by exogenous stimuli such as antigens only", "They act on the cells away from those producing them"], "answer": 0, "explanation": "Cytokines are low-molecular-weight soluble proteins acting in autocrine, paracrine, or endocrine fashion at picomolar concentrations."}, {"id": "IM-47", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q9", "question": "Which of the following is true regarding cell-mediated immunity?", "options": ["It is involved in type 1 hypersensitivity", "It has a minimal role in early rejection in a pre-exposed person", "It plays a role in the classical pathway of complement activation", "It plays a major role in homograft rejection and graft-versus-host reaction"], "answer": 3, "explanation": "T-cell-mediated immunity (CMI) is the primary driver of allograft (homograft) rejection and graft-versus-host disease."}, {"id": "IM-48", "section": "Immunology", "topic": "Immune Response (CMI & AMI)", "pdfRef": "Sec B, Immune Resp, Q10", "question": "Interferon gamma, a type of cytokine, has the following function:", "options": ["It activates B cells to produce IgG", "It has antiviral activity", "It is used in the treatment of leukemia", "It is secreted by macrophages"], "answer": 0, "explanation": "PDF Key: (a) It activates B cells to produce IgG. (IFN-γ is produced by Th1/NK cells, activates macrophages, promotes IgG class switching, and also has antiviral/immunomodulatory effects)."}, {"id": "IM-49", "section": "Immunology", "topic": "Hypersensitivity", "pdfRef": "Sec B, Hypersensitivity, Q1", "question": "All the following are important steps in the mechanism of anaphylaxis EXCEPT:", "options": ["Activation by the allergen-specific Th2 cells", "Secretion of IgE by plasma cells", "Crosslinking of the cell-bound IgE", "Activation of complements"], "answer": 3, "explanation": "Anaphylaxis (Type I hypersensitivity) is IgE-mediated mast cell degranulation and does NOT require complement activation."}, {"id": "IM-50", "section": "Immunology", "topic": "Hypersensitivity", "pdfRef": "Sec B, Hypersensitivity, Q2", "question": "RAST is used to detect:", "options": ["Type 1 hypersensitivity", "Type II hypersensitivity", "Type III hypersensitivity", "Type IV hypersensitivity"], "answer": 0, "explanation": "RAST (Radioallergosorbent test) measures allergen-specific IgE in serum to diagnose Type I hypersensitivity."}, {"id": "IM-51", "section": "Immunology", "topic": "Hypersensitivity", "pdfRef": "Sec B, Hypersensitivity, Q3", "question": "Which of the following is NOT a primary mediator of anaphylaxis?", "options": ["5-HT", "Leukotrienes", "Platelet activating factor", "Heparin"], "answer": 2, "explanation": "PDF Key: (c) Platelet activating factor. Primary (preformed) mediators include histamine, heparin, serotonin (5-HT), and tryptase; PAF (and leukotrienes) are secondary/newly synthesized mediators."}, {"id": "IM-52", "section": "Immunology", "topic": "Hypersensitivity", "pdfRef": "Sec B, Hypersensitivity, Q4", "question": "Delayed hypersensitivity can be transferred by:", "options": ["Lymphocytes", "Neutrophils", "Macrophages", "Eosinophils"], "answer": 0, "explanation": "Type IV (delayed) hypersensitivity is cell-mediated and can be passively transferred only by sensitized T lymphocytes (not by serum)."}, {"id": "IM-53", "section": "Immunology", "topic": "Hypersensitivity", "pdfRef": "Sec B, Hypersensitivity, Q5", "question": "Tuberculin test is which type of hypersensitivity reaction?", "options": ["IgE type", "Cytolytic and cytotoxic type", "Immune complex", "Delayed type"], "answer": 3, "explanation": "The Mantoux (tuberculin) skin test is the prototype of Type IV (delayed-type) hypersensitivity, peaking at 48–72 hours."}, {"id": "IM-54", "section": "Immunology", "topic": "Hypersensitivity", "pdfRef": "Sec B, Hypersensitivity, Q6", "question": "One type of immune complex-mediated hypersensitivity is:", "options": ["Arthus reaction", "Schwartzman reaction", "Schultz-Dale phenomenon", "Passive cutaneous anaphylaxis"], "answer": 0, "explanation": "Arthus reaction is a localized Type III (immune complex-mediated) vasculitis reaction."}, {"id": "IM-55", "section": "Immunology", "topic": "Hypersensitivity", "pdfRef": "Sec B, Hypersensitivity, Q7", "question": "Which among the following is a reagin-dependent hypersensitivity?", "options": ["Type I", "Type II", "Type III", "Type IV"], "answer": 0, "explanation": "Reagin is the historical name for IgE antibody, which mediates Type I hypersensitivity."}, {"id": "IM-56", "section": "Immunology", "topic": "Hypersensitivity", "pdfRef": "Sec B, Hypersensitivity, Q8", "question": "A 5-year-old girl presents with complaints of a recurrent history of breathlessness and wheezing. Detailed history reveals similar episodes in the past few years usually around February and March. A clinical diagnosis of bronchial asthma is made. What type of hypersensitive reaction is bronchial asthma?", "options": ["Type I", "Type II", "Type III", "Type IV"], "answer": 0, "explanation": "Atopic (extrinsic/seasonal) bronchial asthma is a classic IgE-mediated Type I hypersensitivity reaction."}, {"id": "IM-57", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q1", "question": "All the following are features of Bruton's disease EXCEPT:", "options": ["The disease is evident after six months of life", "Tonsils and adenoids are atrophic", "Live vaccines should not be given", "Patient presents with recurrent viral infections"], "answer": 3, "explanation": "Bruton's X-linked agammaglobulinemia is a B-cell (humoral) defect presenting after 6 months (when maternal IgG wanes) with recurrent pyogenic BACTERIAL infections, not primarily viral infections."}, {"id": "IM-58", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q2", "question": "Which of the following options is FALSE about late-onset hypogammaglobulinemia?", "options": ["Disease manifests after 15 years of age", "Low level of total immunoglobulin", "Recurrent bacterial infections", "Also known as selective immunoglobulin immunodeficiency"], "answer": 3, "explanation": "Late-onset hypogammaglobulinemia is Common Variable Immunodeficiency (CVID), affecting multiple Ig classes — not selective Ig deficiency."}, {"id": "IM-59", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q3", "question": "Which selective immunoglobulin deficiency is associated with steatorrhea?", "options": ["IgA deficiency", "IgG deficiency", "IgM deficiency", "IgD deficiency"], "answer": 0, "explanation": "Selective IgA deficiency impairs mucosal immunity, predisposing to Giardia lamblia infection and celiac-like malabsorption/steatorrhea."}, {"id": "IM-60", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q4", "question": "Which of the following diseases is NOT a severe combined immunodeficiency?", "options": ["Wiskott-Aldrich syndrome", "Job syndrome", "Ataxia telangiectasia", "Adenosine deaminase (ADA) deficiency"], "answer": 1, "explanation": "Job syndrome (Hyper-IgE syndrome) is a phagocyte chemotaxis / Th17 defect, not a combined B & T cell immunodeficiency."}, {"id": "IM-61", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q5", "question": "All the following are features of Wiskott-Aldrich syndrome EXCEPT:", "options": ["Raised serum IgM", "Absence of isohemagglutinins", "Serum IgG levels are normal", "Serum IgE levels are raised"], "answer": 0, "explanation": "Wiskott-Aldrich syndrome shows LOW serum IgM (with absent isohemagglutinins), normal IgG, and elevated IgA and IgE."}, {"id": "IM-62", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q6", "question": "Which is found in DiGeorge syndrome?", "options": ["Tetany", "Eczema", "Absent B and T cells", "Total absence of T cells"], "answer": 0, "explanation": "DiGeorge syndrome (22q11.2 deletion, 3rd/4th pharyngeal pouch hypoplasia) causes parathyroid hypoplasia → hypocalcemic tetany, plus thymic hypoplasia."}, {"id": "IM-63", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q7", "question": "Hereditary angioneurotic edema is due to the deficiency of:", "options": ["C1", "C8", "C1 inhibitor", "C3 convertase"], "answer": 2, "explanation": "Deficiency of C1 esterase inhibitor (C1-INH) leads to uncontrolled bradykinin/complement activation and recurrent non-pitting angioedema."}, {"id": "IM-64", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q8", "question": "A child presents with frequent sinopulmonary infection and telangiectasia of the face. Deficiency of which of the following immunoglobulin class should be investigated?", "options": ["IgM", "IgG1", "IgG3", "IgA"], "answer": 3, "explanation": "Ataxia-telangiectasia classically presents with cerebellar ataxia, oculocutaneous telangiectasia, sinopulmonary infections, and IgA deficiency."}, {"id": "IM-65", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q9", "question": "In lazy leucocyte syndrome:", "options": ["There is a defect in neutrophil mobility", "There is peripheral leucopenia", "Both (a) and (b) are true", "Both (a) and (b) are false"], "answer": 2, "explanation": "Lazy leukocyte syndrome is characterized by severe neutropenia (peripheral leukopenia) and defective neutrophil chemotaxis/motility."}, {"id": "IM-66", "section": "Immunology", "topic": "Autoimmunity & Immunodeficiency", "pdfRef": "Sec B, Autoimmunity/ID, Q10", "question": "Chronic granulomatous disease is a:", "options": ["B cell defect", "T cell defect", "Complement defect", "Disorder of phagocytosis"], "answer": 3, "explanation": "CGD is a phagocyte killing disorder caused by NADPH oxidase deficiency, impairing the respiratory burst against catalase-positive organisms."}, {"id": "IM-67", "section": "Immunology", "topic": "Transplant & Cancer Immunology", "pdfRef": "Sec B, Transplant, Q1", "question": "Heterotopic graft refers to:", "options": ["Graft placed in an anatomically normal site", "Graft placed in an anatomically abnormal site", "Graft which acts as scaffolding", "Graft from a cadaver"], "answer": 1, "explanation": "A heterotopic graft is transplanted into an anatomically different site (e.g., kidney placed in the iliac fossa); orthotopic is placed in the normal site."}, {"id": "IM-68", "section": "Immunology", "topic": "Transplant & Cancer Immunology", "pdfRef": "Sec B, Transplant, Q2", "question": "Graft between two genetically non-identical members of the same species is called:", "options": ["Autograft", "Isograft", "Allograft", "Xenograft"], "answer": 2, "explanation": "Allograft (homograft) is between genetically distinct individuals of the same species; isograft is between identical twins."}, {"id": "IM-69", "section": "Immunology", "topic": "Transplant & Cancer Immunology", "pdfRef": "Sec B, Transplant, Q3", "question": "Hyperacute rejection is due to:", "options": ["Pre-formed antibodies", "Lymphokines", "In situ antibody formation", "All of these"], "answer": 0, "explanation": "Hyperacute rejection occurs within minutes to hours due to preformed recipient antibodies (e.g., anti-ABO or anti-HLA) causing thrombosis."}, {"id": "IM-70", "section": "Immunology", "topic": "Transplant & Cancer Immunology", "pdfRef": "Sec B, Transplant, Q4", "question": "Immunological enhancement results in:", "options": ["Resistance to infections", "Hyperacute graft rejection", "Slowing down of graft rejection", "Enhanced functioning of thymus"], "answer": 2, "explanation": "Immunological enhancement is the paradoxical prolongation/slowing of graft rejection mediated by blocking antibodies masking graft antigens."}, {"id": "IM-71", "section": "Immunology", "topic": "Transplant & Cancer Immunology", "pdfRef": "Sec B, Transplant, Q5", "question": "In transplant reaction:", "options": ["White graft response is due to delayed rejection", "Chronic graft rejection responds well to corticosteroids", "Acute rejection occurs within 10 days of transplant", "All of these"], "answer": 2, "explanation": "Acute graft rejection typically occurs within days to weeks (around 10 days) after transplantation and is primarily T-cell mediated."}, {"id": "IM-72", "section": "Immunology", "topic": "Transplant & Cancer Immunology", "pdfRef": "Sec B, Transplant, Q6", "question": "Runt disease is:", "options": ["Graft rejection", "Graft-versus-host reaction", "Deficient T cell function", "Complement deficiency"], "answer": 1, "explanation": "Runt disease is the experimental manifestation of Graft-versus-Host (GVH) reaction in newborn/immunocompromised animals."}, {"id": "IM-73", "section": "Immunology", "topic": "Transplant & Cancer Immunology", "pdfRef": "Sec B, Transplant, Q7", "question": "All the following are used as immunosuppressive agents EXCEPT:", "options": ["Azathioprine", "Methotrexate", "Levamisole", "Cyclophosphamide"], "answer": 2, "explanation": "Levamisole is an immunostimulant (and antihelminthic), whereas azathioprine, methotrexate, and cyclophosphamide are immunosuppressants."}, {"id": "IM-74", "section": "Immunology", "topic": "Transplant & Cancer Immunology", "pdfRef": "Sec B, Transplant, Q8", "question": "Antigens that participate in graft rejection are called:", "options": ["Histocompatibility antigens", "Alloantigens", "Heterologous antigens", "Haptens"], "answer": 0, "explanation": "Major and minor histocompatibility antigens (HLA/MHC molecules) are the primary targets recognized during transplant rejection."}, {"id": "IM-75", "section": "Immunology", "topic": "Transplant & Cancer Immunology", "pdfRef": "Sec B, Transplant, Q10", "question": "Acute graft rejection is characterised by:", "options": ["Rejection of graft within hours of implantation", "Appearance of \"White graft response\"", "Damage which occurs due to preformed anti-donor antibodies", "Accumulation of lymphocytes, plasma cells, macrophages and neutrophils, leading to endothelial damage"], "answer": 3, "explanation": "Acute rejection is characterized by dense cellular infiltration (lymphocytes, macrophages, plasma cells, neutrophils) causing vasculitis and endothelial injury."}, {"id": "CVS-01", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q1", "question": "A lady presented with fever with chills, splenomegaly, petechiae, and murmur. Echocardiography confirmed mitral regurgitation and nodular lesions on valvular leaflets. Probable clinical condition is:", "options": ["Endocarditis", "Myocarditis", "Pericarditis", "Pancarditis"], "answer": 0, "explanation": "Fever, new regurgitant murmur, petechiae, splenomegaly, and valvular vegetations (nodular lesions) on echocardiography are classic for infective endocarditis."}, {"id": "CVS-02", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q2", "question": "A lady with a past history of rheumatic fever had fever with chills for 3 weeks and gradually developed splenomegaly, clubbing, petechiae, neurologic manifestations, and weight loss. Echocardiography showed an oscillating intracardiac mass. The probable causative agent is:", "options": ["Streptococcus pyogenes", "Viridans streptococci", "Staphylococcus aureus", "Streptococcus pneumoniae"], "answer": 1, "explanation": "Subacute bacterial endocarditis (SBE) developing on previously damaged rheumatic valves is most commonly caused by Viridans streptococci."}, {"id": "CVS-03", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q3", "question": "From blood of a subacute bacterial endocarditis patient gram-negative bacilli was isolated. It was slow growing, fastidious, grew better with CO2 and formed pitting colonies. The probable organism is:", "options": ["Eikenella corrodens", "Pseudomonas species", "Haemophilus influenzae", "Diphtheroids"], "answer": 0, "explanation": "Eikenella corrodens (part of the HACEK group) is a fastidious capnophilic Gram-negative bacillus that characteristically corrodes/pits agar."}, {"id": "CVS-04", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q4", "question": "All of the following are true about acute bacterial endocarditis, EXCEPT:", "options": ["Involves normal cardiac valve", "Caused by organism of low virulence", "Substantial morbidity and mortality even with the appropriate antibiotic therapy and/or surgery", "Less common type of endocarditis"], "answer": 1, "explanation": "Acute bacterial endocarditis is caused by HIGH-virulence organisms (most commonly Staphylococcus aureus) attacking previously normal valves."}, {"id": "CVS-05", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q5", "question": "Subacute bacterial endocarditis is commonly caused by:", "options": ["Streptococcus pyogenes", "Streptococcus viridans group", "Staphylococcus aureus", "Streptococcus pneumoniae"], "answer": 1, "explanation": "Low-virulence oral flora, especially the Streptococcus viridans group, are the classic cause of subacute bacterial endocarditis."}, {"id": "CVS-06", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q6", "question": "ALL of the following are the typical organisms causing infective endocarditis, EXCEPT:", "options": ["Viridans streptococci", "HACEK group", "Staphylococcus aureus", "Escherichia coli"], "answer": 3, "explanation": "Typical IE organisms under Modified Duke Criteria include Viridans streptococci, S. gallolyticus, HACEK group, S. aureus, and community-acquired enterococci — not E. coli."}, {"id": "CVS-07", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q7", "question": "ALL the following are the major criteria in modified Duke criteria for the diagnosis of infective endocarditis, EXCEPT:", "options": ["Typical IE organism isolated from two separate blood cultures", "Persistently positive blood culture with agents other than typical IE organisms in blood culture sets drawn >12 h apart", "Persistently positive blood culture with agents other than typical IE organisms in all of 3 sets, with first and last drawn at least 1 h apart", "Positive blood culture for Coagulase negative staphylococcus isolated from single blood culture bottle", "Single positive blood culture for Coxiella burnetii or phase I IgG antibody titer of >1:800"], "answer": 3, "explanation": "A single blood culture positive for Coagulase-negative Staphylococcus (CoNS) is typically skin contamination and does NOT fulfill Major Duke criteria."}, {"id": "CVS-08", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q8", "question": "Which of the following is the most common cause of native valve infective endocarditis?", "options": ["Staphylococcus aureus", "Coagulase negative Staphylococcus", "Viridans streptococci", "Streptococcus pyogenes"], "answer": 0, "explanation": "Overall, Staphylococcus aureus is the most common cause of native valve infective endocarditis (especially healthcare-associated and acute cases)."}, {"id": "CVS-09", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q9", "question": "Which of the following is the most common cause of community acquired native valve infective endocarditis?", "options": ["Staphylococcus aureus", "Coagulase negative Staphylococcus", "Viridans streptococci", "Streptococcus pyogenes"], "answer": 2, "explanation": "In community-acquired native valve IE (particularly in patients with underlying valvular/rheumatic heart disease), Viridans streptococci are the most common cause."}, {"id": "CVS-10", "section": "CVS & Blood", "topic": "Infective Endocarditis", "pdfRef": "CVS & Blood, Q10", "question": "The commonest cause of prosthetic valve endocarditis is:", "options": ["Staphylococcus aureus", "Coagulase negative Staphylococcus", "Viridans streptococci", "Enterococcus"], "answer": 1, "explanation": "Coagulase-negative Staphylococci (especially S. epidermidis) are the leading cause of early prosthetic valve endocarditis due to biofilm formation."}, {"id": "CVS-11", "section": "CVS & Blood", "topic": "Sepsis", "pdfRef": "CVS & Blood, Q12", "question": "A lady underwent septic abortion. She is receiving piperacillin-tazobactam thrice daily IV since 2 days. Since she is febrile and her BP is low, blood culture is being planned. Best way to collect is:", "options": ["Just after the antimicrobial agent administered", "After the completion of antibiotic course", "Just before the next dose of antimicrobial agent", "To stop antibiotics for 24 hours and then collect"], "answer": 2, "explanation": "When a patient is already on antibiotics, blood culture should be drawn just before the next dose (trough level) when serum antibiotic concentration is lowest."}, {"id": "CVS-12", "section": "CVS & Blood", "topic": "Sepsis", "pdfRef": "CVS & Blood, Q13", "question": "An adult patient is advised blood culture. You are monitoring the collection of a blood sample by a newly appointed technician. Among the following steps performed by the technician, which one would you consider inappropriate and correct the technician?", "options": ["70% isopropyl and povidone iodine for decontamination", "5 cm area decontaminated with circular motions from center to periphery", "Sample is injected into culture bottle immediately after collection", "4 mL of blood sample is collected"], "answer": 3, "explanation": "For adults, 8–10 mL of blood per bottle (16–20 mL per set) is required; collecting only 4 mL significantly lowers culture sensitivity."}, {"id": "CVS-13", "section": "CVS & Blood", "topic": "Acute Rheumatic Fever", "pdfRef": "CVS & Blood, Q14", "question": "Pathogenic organisms are released into the bloodstream at a fairly constant rate in all of the following conditions, EXCEPT:", "options": ["Septic shock", "Rheumatic fever", "Acute endocarditis", "During the early stage of enteric fever"], "answer": 1, "explanation": "Acute rheumatic fever is an immune-mediated post-streptococcal sequela (molecular mimicry), NOT an active bacteremia — blood cultures are sterile."}, {"id": "CVS-14", "section": "CVS & Blood", "topic": "Sepsis", "pdfRef": "CVS & Blood, Q15", "question": "Most cases of clinically significant bacteremia are of extravascular origin. Which of the following is the most common portal of entry for bacteremia?", "options": ["Genitourinary tract", "Respiratory tract", "Abscesses", "Surgical wound infections"], "answer": 0, "explanation": "The genitourinary tract is the single most common extravascular portal of entry for clinically significant bacteremia (especially Gram-negative bacilli)."}, {"id": "CVS-15", "section": "CVS & Blood", "topic": "Sepsis", "pdfRef": "CVS & Blood, Q16", "question": "The primary mechanism of septicemic shock in Escherichia coli infection is:", "options": ["Bacterial invasion", "Endotoxin", "Exotoxins", "Bacterial enzymes"], "answer": 1, "explanation": "Gram-negative septic shock (e.g., E. coli) is primarily triggered by Endotoxin (Lipid A of LPS) stimulating massive TNF-α and IL-1 release."}, {"id": "CVS-16", "section": "CVS & Blood", "topic": "Sepsis", "pdfRef": "CVS & Blood, Q17", "question": "Antiseptic to be used for decontamination of skin before collecting blood for culture is:", "options": ["70% isopropyl alcohol and chlorhexidine", "70% isopropyl alcohol", "Chlorhexidine", "Povidone-iodine"], "answer": 0, "explanation": "A two-step skin disinfection with 70% isopropyl alcohol followed by 2% chlorhexidine (or povidone-iodine) minimizes skin flora contamination."}, {"id": "CVS-17", "section": "CVS & Blood", "topic": "Sepsis", "pdfRef": "CVS & Blood, Q18", "question": "Volume of blood to be collected for adults for culture is:", "options": ["3-5 mL", "5-6 mL", "8-10 mL", "10-15 mL"], "answer": 2, "explanation": "Standard adult blood culture volume is 8–10 mL per bottle (maintaining an optimal blood-to-broth dilution ratio of 1:5 to 1:10)."}, {"id": "CVS-18", "section": "CVS & Blood", "topic": "Sepsis", "pdfRef": "CVS & Blood, Q19", "question": "All are true regarding collecting blood for culture, EXCEPT:", "options": ["Inoculated broth bottles to be stored in refrigerator if 2-4 hours delay is expected", "2-3 blood culture sets are ideal", "Each set comprises of an aerobic and an anaerobic broth bottle", "Collected blood is directly inoculated at bedside into the blood culture bottle"], "answer": 0, "explanation": "Inoculated blood culture bottles must NEVER be refrigerated (cold kills fastidious pathogens like S. pneumoniae and N. meningitidis); keep at room temperature or 37°C."}, {"id": "CVS-19", "section": "CVS & Blood", "topic": "Sepsis", "pdfRef": "CVS & Blood, Q20", "question": "All the following are examples of automated blood culture system, EXCEPT:", "options": ["BACTEC", "BacT/ALERT", "VIRTUO", "VITEK"], "answer": 3, "explanation": "VITEK is an automated bacterial identification and antimicrobial susceptibility testing (ID/AST) system, whereas BACTEC, BacT/ALERT, and VIRTUO are automated blood culture systems."}, {"id": "CVS-20", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q21", "question": "A patient develops fever which rises gradually to a higher level with every spike; then falls down, but does not touch normal. The probable diagnosis is:", "options": ["Leptospirosis", "Dengue", "Typhoid fever", "Brucellosis"], "answer": 2, "explanation": "This describes classic step-ladder pattern remittent fever, characteristic of enteric (typhoid) fever."}, {"id": "CVS-21", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q22", "question": "A girl aged 11 years is admitted with fever with chills, abdominal pain, hepatosplenomegaly and relative bradycardia since 5 days. Investigation useful is:", "options": ["Widal test", "Blood culture", "Urine culture", "Vi antibody detection"], "answer": 1, "explanation": "During the 1st week of enteric fever (day 5), Blood culture is the investigation of choice (~90% sensitive). Mnemonic BASU: Blood (Wk 1), Antibodies/Widal (Wk 2), Stool (Wk 3), Urine (Wk 4)."}, {"id": "CVS-22", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q23", "question": "A girl aged 6 years with stepladder fever, vomiting, and hepatosplenomegaly has been on antibiotics for 5 days. Blood culture yielded no growth as on the 3rd day of incubation. Next best investigation to rule out enteric fever is:", "options": ["Stool culture", "Bone marrow culture", "Urine culture", "Culture from rose spots"], "answer": 1, "explanation": "Bone marrow culture remains highly sensitive (>80–90%) even in patients who have already received antibiotics, because Salmonella survives intracellularly in marrow macrophages."}, {"id": "CVS-23", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q24", "question": "In a child with fever and splenomegaly for 5 days, Widal test showed raised Salmonella Typhi \"O\" antibodies (Titer 80) and Salmonella Paratyphi \"AH\" antibodies (Titer 80). Best next course of action is:", "options": ["Rules out typhoid as titers are insignificant", "Repeat the Widal test immediately to rule out technical error", "Perform blood culture now and repeat the Widal test after one week", "Treat as confirmed typhoid"], "answer": 2, "explanation": "On day 5, Widal titers are still rising/borderline; perform blood culture immediately (1st week) and repeat Widal after 7–10 days to demonstrate a 4-fold rise in titer."}, {"id": "CVS-24", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q25", "question": "Following are true about Vi antibodies, EXCEPT:", "options": ["Titers are low hence not used in Widal test", "Absence in proven typhoid case indicates poor prognosis", "Used in vaccine", "Persistence after convalescence indicates good prognosis"], "answer": 3, "explanation": "Persistence of Vi antibodies after convalescence indicates the development of a CHRONIC CARRIER state, not a good prognosis."}, {"id": "CVS-25", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q26", "question": "Antibodies against which of the following antigen appear early following infection with Salmonella Typhi?", "options": ["Vi antigen", "O antigen", "H antigen", "Capsular antigen"], "answer": 1, "explanation": "Anti-O (somatic) antibodies appear earlier and disappear earlier (indicating recent/active infection), whereas Anti-H antibodies appear later and persist longer."}, {"id": "CVS-26", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q27", "question": "All are true about Salmonella Typhi \"H\" antigen, EXCEPT:", "options": ["It confers motility to the bacteria", "Less immunogenic than \"O\" antigen", "H antibody appears late, disappears late: Indicates convalescent stage", "Serogroups are differentiated into serotypes based on H antigen"], "answer": 1, "explanation": "The flagellar H antigen is proteinaceous and MORE immunogenic than the lipopolysaccharide O antigen."}, {"id": "CVS-27", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q28", "question": "Vi antigen is expressed by all of the following, EXCEPT:", "options": ["Salmonella Typhi", "Salmonella Paratyphi A", "Salmonella Dublin", "Citrobacter freundii (the Ballerup-Bethesda group)"], "answer": 1, "explanation": "Vi capsular antigen is expressed by S. Typhi, S. Paratyphi C, S. Dublin, and some strains of Citrobacter freundii — NOT S. Paratyphi A or B."}, {"id": "CVS-28", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q29", "question": "Salmonella Typhi is the causative agent of typhoid fever. The infective dose of S. Typhi:", "options": ["One bacillus", "10³-10⁶ bacilli", "10⁸-10¹⁰ bacilli", "1-10 bacilli"], "answer": 1, "explanation": "The infective dose of Salmonella Typhi is relatively high (10³–10⁶ bacilli) because the organism is sensitive to gastric acidity."}, {"id": "CVS-29", "section": "CVS & Blood", "topic": "Enteric Fever", "pdfRef": "CVS & Blood, Q30", "question": "Salmonella Typhi enters into GIT through:", "options": ["Intra epithelial lymphocytes", "Columnar epithelial cells lining GI mucosa", "M cells", "Mucosa associated lymphoid tissue"], "answer": 2, "explanation": "Salmonella Typhi invades the intestinal mucosa via specialized M (microfold) cells overlying Peyer's patches in the ileum."}, {"id": "CVS-30", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q52", "question": "Telangana was a new state officially formed in the year 2014. The state Government wanted to know the seroprevalence of HIV in the state. Which of the following NACO strategy should be used for this purpose?", "options": ["Strategy I", "Strategy IIA", "Strategy IIB", "Strategy III"], "answer": 1, "explanation": "NACO Strategy IIA (2 tests) is used for sentinel surveillance and epidemiological seroprevalence surveys."}, {"id": "CVS-31", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q53", "question": "A 25-year-old male with history of multiple sex partners is admitted with complaints of unexplained fever, progressive loss of weight, persistent diarrhea and generalized lymphadenopathy for the past 6 months. Which of the following NACO strategy should be used for laboratory diagnosis of HIV/AIDS in this patient?", "options": ["Strategy I", "Strategy IIA", "Strategy IIB", "Strategy III"], "answer": 2, "explanation": "NACO Strategy IIB (2 reactive tests, with a 3rd tie-breaker if discordant) is used for diagnosing SYMPTOMATIC patients with AIDS-indicator conditions."}, {"id": "CVS-32", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q54", "question": "A surgeon wants to know the HIV status of a patient before a planned surgery for hernia. Which of the following NACO strategy should be used for this purpose?", "options": ["Strategy I", "Strategy IIA", "Strategy IIB", "Strategy III"], "answer": 3, "explanation": "NACO Strategy III (3 sequential tests with different antigens/principles) is required for diagnosing HIV in ASYMPTOMATIC individuals (e.g., pre-operative screening, ICTC)."}, {"id": "CVS-33", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q55", "question": "A marriage couple wants to know each other's HIV status before their wedding. Which of the following NACO strategy should be used for this purpose?", "options": ["Strategy I", "Strategy IIA", "Strategy IIB", "Strategy III"], "answer": 3, "explanation": "Voluntary pre-marital testing in asymptomatic individuals uses NACO Strategy III (3 tests) to ensure maximum specificity."}, {"id": "CVS-34", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q56", "question": "A healthcare worker with exposure to a sharp used for known HIV reactive patient was started on postexposure prophylaxis 48 hours after the exposure. The best test suggested to detect the possibility of transmission at the earliest:", "options": ["Antibody detection by ELISA", "P24 antigen", "RNA PCR", "Western Blot"], "answer": 2, "explanation": "HIV RNA PCR is the earliest marker to become positive (around 10–12 days post-exposure), shortening the window period ahead of p24 antigen and antibodies."}, {"id": "CVS-35", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q57", "question": "A man with AIDS indicator diseases was tested for HIV for the first time. ELISA was reactive for HIV-1, and immunochromatography-based test was non-reactive. Best course of action to resolve the discrepancy as per the NACO guidelines is:", "options": ["Consider reactive, as ELISA is more specific", "Considered as nonreactive, immunochromatography is much sensitive", "Retest after 6 months", "Do a third test having different principle or a different antigen"], "answer": 3, "explanation": "Under NACO Strategy IIB, discordant results between Test 1 and Test 2 are resolved by performing a 3rd test using a different principle or antigen."}, {"id": "CVS-36", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q58", "question": "A young woman donated blood in a blood bank. During routine mandatory screening of the donated blood, ELISA showed reactive for HIV-1. Appropriate course of action is:", "options": ["Discard the blood bag", "Repeat the ELISA test with different antigen", "Perform RNA PCR", "Perform immunochromatography-based test"], "answer": 0, "explanation": "NACO Strategy I (1 highly sensitive test) is used for blood bank safety — any reactive blood unit is immediately discarded."}, {"id": "CVS-37", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q59", "question": "Which of the following modes has the highest risk of transmission of HIV?", "options": ["Blood transfusion", "Homosexual", "Heterosexual", "Needle/syringe", "Mother to fetus"], "answer": 0, "explanation": "Transfusion of infected blood/blood products carries the highest per-exposure transmission risk (>90–95%)."}, {"id": "CVS-38", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q60", "question": "Most common mode of transmission of HIV:", "options": ["Blood transfusion", "Homosexual", "Heterosexual", "Mother to fetus", "Needle/syringe"], "answer": 2, "explanation": "Globally and in India, unprotected heterosexual intercourse is the most common route of HIV transmission (>75–85% of cases)."}, {"id": "CVS-39", "section": "CVS & Blood", "topic": "HIV", "pdfRef": "CVS & Blood, Q61", "question": "The risk of transmission of HIV through sexual route per coitus is:", "options": ["0.1-1%", "1-5%", "5-10%", "15-20%"], "answer": 0, "explanation": "The estimated transmission efficiency of HIV via the sexual route is approximately 0.1–1% per single unprotected act."}];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const STORAGE_KEY = 'micro_1st_ia_portal_v1';
+
+    let state = {
+      tab: 'practice',
+      section: 'All',
+      topic: 'All',
+      status: 'all',
+      search: '',
+      listMode: false,
+      order: QUESTIONS.map(q => q.id),
+      currentIdx: 0,
+      answers: {},     // { [qId]: selectedIndex }
+      bookmarks: {},   // { [qId]: true }
+      revealed: {},    // { [qId]: true }
+      theme: 'light'
+    };
+
+    let exam = {
+      active: false,
+      questions: [],
+      answers: {},
+      flagged: {},
+      idx: 0,
+      secondsLeft: 0,
+      timerId: null,
+      reviewFilter: 'all'
+    };
+
+    let modalCallback = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.answers) state.answers = parsed.answers;
+          if (parsed.bookmarks) state.bookmarks = parsed.bookmarks;
+          if (parsed.theme) state.theme = parsed.theme;
+        }
+      } catch (e) {}
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          bookmarks: state.bookmarks,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function openModal(title, body, onConfirm, confirmLabel = 'Confirm', danger = false) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      const btn = document.getElementById('modal-confirm-btn');
+      btn.textContent = confirmLabel;
+      btn.className = danger
+        ? 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold'
+        : 'px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold';
+      modalCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      modalCallback = null;
+    }
+
+    const qById = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+
+    function getFilteredQuestions() {
+      const term = state.search.trim().toLowerCase();
+      return state.order
+        .map(id => qById[id])
+        .filter(q => {
+          if (state.section !== 'All' && q.section !== state.section) return false;
+          if (state.topic !== 'All' && q.topic !== state.topic) return false;
+          const ans = state.answers[q.id];
+          if (state.status === 'unanswered' && ans !== undefined) return false;
+          if (state.status === 'correct' && ans !== q.answer) return false;
+          if (state.status === 'wrong' && (ans === undefined || ans === q.answer)) return false;
+          if (state.status === 'bookmarked' && !state.bookmarks[q.id]) return false;
+          if (term) {
+            const hay = (q.question + ' ' + q.options.join(' ') + ' ' + q.topic + ' ' + q.explanation).toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          return true;
+        });
+    }
+
+    function updateHeaderScore() {
+      const answeredIds = Object.keys(state.answers);
+      const correctCount = answeredIds.filter(id => qById[id] && state.answers[id] === qById[id].answer).length;
+      document.getElementById('header-score-text').textContent = `${correctCount} / ${QUESTIONS.length} Correct`;
+    }
+
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.tab;
+        btn.className = 'tab-btn ' + (btn.closest('nav') ? 'px-3.5 py-1.5' : 'flex-1 py-1.5 justify-center') +
+          ' rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ' +
+          (active
+            ? 'bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 shadow-sm'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100');
+      });
+      ['practice', 'exam', 'analytics'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', state.tab !== v);
+      });
+      if (state.tab === 'analytics') renderAnalytics();
+    }
+
+    function renderSectionPills() {
+      const sections = [
+        { name: 'All', count: QUESTIONS.length },
+        { name: 'General Microbiology', count: QUESTIONS.filter(q => q.section === 'General Microbiology').length },
+        { name: 'Immunology', count: QUESTIONS.filter(q => q.section === 'Immunology').length },
+        { name: 'CVS & Blood', count: QUESTIONS.filter(q => q.section === 'CVS & Blood').length }
+      ];
+      const wrap = document.getElementById('section-pills');
+      wrap.innerHTML = sections.map(s => {
+        const active = state.section === s.name;
+        return `<button type="button" data-sec="${s.name}" class="sec-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+          active
+            ? 'bg-teal-600 text-white shadow-sm'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }">${s.name} <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-teal-700 text-teal-50' : 'bg-white dark:bg-slate-900 text-slate-500'}">${s.count}</span></button>`;
+      }).join('');
+      wrap.querySelectorAll('.sec-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.section = btn.dataset.sec;
+          state.topic = 'All';
+          state.currentIdx = 0;
+          renderSectionPills();
+          renderTopicSelect();
+          renderPractice();
+        });
+      });
+    }
+
+    function renderTopicSelect() {
+      const pool = state.section === 'All' ? QUESTIONS : QUESTIONS.filter(q => q.section === state.section);
+      const topicCounts = {};
+      pool.forEach(q => { topicCounts[q.topic] = (topicCounts[q.topic] || 0) + 1; });
+      const sel = document.getElementById('topic-select');
+      sel.innerHTML = `<option value="All">All Topics (${pool.length})</option>` +
+        Object.entries(topicCounts).map(([t, c]) => `<option value="${t.replace(/"/g, '&quot;')}">${t} (${c})</option>`).join('');
+      sel.value = state.topic;
+    }
+
+    function renderPractice() {
+      updateHeaderScore();
+      const filtered = getFilteredQuestions();
+      const emptyEl = document.getElementById('practice-empty');
+      const cardWrap = document.getElementById('practice-card-wrap');
+      const listWrap = document.getElementById('practice-list-wrap');
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        cardWrap.classList.add('hidden');
+        listWrap.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      if (state.currentIdx >= filtered.length) state.currentIdx = 0;
+
+      if (state.listMode) {
+        cardWrap.classList.add('hidden');
+        listWrap.classList.remove('hidden');
+        renderPracticeList(filtered);
+        return;
+      }
+
+      listWrap.classList.add('hidden');
+      cardWrap.classList.remove('hidden');
+
+      const q = filtered[state.currentIdx];
+      const userAns = state.answers[q.id];
+      const isRevealed = userAns !== undefined || state.revealed[q.id];
+
+      document.getElementById('q-counter').textContent = `${state.currentIdx + 1} / ${filtered.length}`;
+      document.getElementById('q-section-badge').textContent = q.section;
+      document.getElementById('q-topic-badge').textContent = q.topic;
+      document.getElementById('q-pdf-ref').textContent = q.pdfRef;
+      document.getElementById('q-text').textContent = q.question;
+
+      const bmBtn = document.getElementById('bookmark-btn');
+      const isBm = !!state.bookmarks[q.id];
+      bmBtn.className = 'p-1.5 rounded-lg border transition ' + (isBm
+        ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-500'
+        : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/30');
+
+      const optWrap = document.getElementById('q-options');
+      optWrap.innerHTML = q.options.map((opt, idx) => {
+        let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:border-teal-400 dark:hover:border-teal-600 text-slate-800 dark:text-slate-200';
+        let badgeCls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300';
+        let icon = '';
+        if (isRevealed) {
+          if (idx === q.answer) {
+            cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200';
+            badgeCls = 'bg-emerald-600 border-emerald-600 text-white';
+            icon = '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"></i>';
+          } else if (userAns === idx) {
+            cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+            badgeCls = 'bg-rose-600 border-rose-600 text-white';
+            icon = '<i data-lucide="x-circle" class="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0"></i>';
+          } else {
+            cls = 'border-slate-200 dark:border-slate-800 opacity-60 text-slate-600 dark:text-slate-400';
+          }
+        }
+        return `<button type="button" data-opt="${idx}" class="opt-btn w-full text-left p-3.5 rounded-xl border-2 flex items-center gap-3 ${cls}">
+          <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeCls}">${LETTERS[idx]}</span>
+          <span class="text-sm font-medium flex-1 leading-snug">${opt}</span>
+          ${icon}
+        </button>`;
+      }).join('');
+
+      optWrap.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.opt);
+          state.answers[q.id] = idx;
+          saveState();
+          renderPractice();
+        });
+      });
+
+      const expEl = document.getElementById('q-explanation');
+      const revBtn = document.getElementById('reveal-btn');
+      if (isRevealed) {
+        const isCorrect = userAns === q.answer;
+        expEl.classList.remove('hidden');
+        expEl.className = 'rounded-xl p-4 border text-sm leading-relaxed ' + (
+          userAns === undefined
+            ? 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+            : isCorrect
+              ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+              : 'bg-rose-50/70 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+        );
+        expEl.innerHTML = `<p class="font-bold mb-1">${
+          userAns === undefined ? 'Answer Key: Option ' + LETTERS[q.answer] : (isCorrect ? 'Correct!' : 'Incorrect — Correct Answer: Option ' + LETTERS[q.answer])
+        }</p><p>${q.explanation}</p>`;
+        revBtn.classList.add('hidden');
+      } else {
+        expEl.classList.add('hidden');
+        revBtn.classList.remove('hidden');
+      }
+
+      document.getElementById('prev-q-btn').disabled = state.currentIdx === 0;
+      document.getElementById('next-q-btn').disabled = state.currentIdx === filtered.length - 1;
+
+      // Palette
+      const answeredInView = filtered.filter(item => state.answers[item.id] !== undefined).length;
+      document.getElementById('palette-summary').textContent = `${answeredInView}/${filtered.length} done`;
+      const pal = document.getElementById('practice-palette');
+      pal.innerHTML = filtered.map((item, i) => {
+        const a = state.answers[item.id];
+        const cur = i === state.currentIdx;
+        const bm = state.bookmarks[item.id];
+        let bg = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        if (a !== undefined) {
+          bg = a === item.answer ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+        }
+        const ring = cur ? 'ring-2 ring-teal-500 ring-offset-1 dark:ring-offset-slate-900' : '';
+        const dot = bm ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 absolute top-0.5 right-0.5"></span>' : '';
+        return `<button type="button" data-idx="${i}" class="pal-item relative h-8 rounded-lg text-xs font-bold transition hover:opacity-90 ${bg} ${ring}">${i + 1}${dot}</button>`;
+      }).join('');
+      pal.querySelectorAll('.pal-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentIdx = Number(btn.dataset.idx);
+          renderPractice();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPracticeList(filtered) {
+      const wrap = document.getElementById('practice-list-wrap');
+      wrap.innerHTML = filtered.map((q, i) => {
+        const userAns = state.answers[q.id];
+        const isRev = userAns !== undefined || state.revealed[q.id];
+        return `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">#${i + 1}</span>
+              <span class="text-xs font-semibold text-teal-700 dark:text-teal-300">${q.section}</span>
+              <span class="text-xs text-slate-400">&bull; ${q.topic}</span>
+            </div>
+            <span class="text-[11px] text-slate-400">${q.pdfRef}</span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold">${q.question}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map((opt, oi) => {
+              let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-teal-400';
+              if (isRev) {
+                if (oi === q.answer) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
+                else if (userAns === oi) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+              }
+              return `<button type="button" data-qid="${q.id}" data-opt="${oi}" class="list-opt text-left px-3 py-2 rounded-xl border text-xs sm:text-sm transition ${cls}">
+                <span class="font-bold mr-1.5">${LETTERS[oi]}.</span>${opt}
+              </button>`;
+            }).join('')}
+          </div>
+          ${isRev ? `<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700"><strong>Explanation:</strong> ${q.explanation}</p>` : ''}
+        </div>`;
+      }).join('');
+
+      wrap.querySelectorAll('.list-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.answers[btn.dataset.qid] = Number(btn.dataset.opt);
+          saveState();
+          renderPractice();
+        });
+      });
+    }
+
+    // ==================== EXAM LOGIC ====================
+    function startExam() {
+      const sec = document.getElementById('exam-section-select').value;
+      const count = Number(document.getElementById('exam-count-select').value);
+      let pool = sec === 'All' ? [...QUESTIONS] : QUESTIONS.filter(q => q.section === sec);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const selected = pool.slice(0, Math.min(count, pool.length));
+      const mins = selected.length <= 20 ? 20 : selected.length <= 30 ? 30 : selected.length <= 50 ? 45 : Math.ceil(selected.length * 0.9);
+
+      clearInterval(exam.timerId);
+      exam = {
+        active: true,
+        questions: selected,
+        answers: {},
+        flagged: {},
+        idx: 0,
+        secondsLeft: mins * 60,
+        timerId: null,
+        reviewFilter: 'all'
+      };
+
+      document.getElementById('exam-setup').classList.add('hidden');
+      document.getElementById('exam-results').classList.add('hidden');
+      document.getElementById('exam-active').classList.remove('hidden');
+
+      updateExamTimerUI();
+      exam.timerId = setInterval(() => {
+        exam.secondsLeft--;
+        updateExamTimerUI();
+        if (exam.secondsLeft <= 0) {
+          clearInterval(exam.timerId);
+          finishExam();
+        }
+      }, 1000);
+
+      renderExamQuestion();
+    }
+
+    function updateExamTimerUI() {
+      const m = Math.floor(Math.max(0, exam.secondsLeft) / 60);
+      const s = Math.max(0, exam.secondsLeft) % 60;
+      document.getElementById('exam-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderExamQuestion() {
+      const q = exam.questions[exam.idx];
+      const chosen = exam.answers[q.id];
+      const isFlagged = !!exam.flagged[q.id];
+
+      document.getElementById('exam-progress-text').textContent = `Q ${exam.idx + 1} / ${exam.questions.length}`;
+      document.getElementById('exam-answered-pill').textContent = `Answered: ${Object.keys(exam.answers).length}`;
+      document.getElementById('exam-q-section').textContent = q.section;
+      document.getElementById('exam-q-topic').textContent = q.topic;
+      document.getElementById('exam-q-text').textContent = q.question;
+      document.getElementById('exam-flag-label').textContent = isFlagged ? 'Flagged' : 'Mark for Review';
+      document.getElementById('exam-flag-btn').className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border transition flex items-center gap-1 ' +
+        (isFlagged ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300');
+
+      const optWrap = document.getElementById('exam-q-options');
+      optWrap.innerHTML = q.options.map((opt, i) => {
+        const sel = chosen === i;
+        return `<button type="button" data-eopt="${i}" class="opt-btn w-full text-left p-3.5 rounded-xl border-2 flex items-center gap-3 ${
+          sel
+            ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/60 text-teal-900 dark:text-teal-200'
+            : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:border-teal-400'
+        }">
+          <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${
+            sel ? 'bg-teal-600 border-teal-600 text-white' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'
+          }">${LETTERS[i]}</span>
+          <span class="text-sm font-medium flex-1">${opt}</span>
+        </button>`;
+      }).join('');
+
+      optWrap.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          exam.answers[q.id] = Number(btn.dataset.eopt);
+          renderExamQuestion();
+        });
+      });
+
+      document.getElementById('exam-prev-btn').disabled = exam.idx === 0;
+      document.getElementById('exam-next-btn').disabled = exam.idx === exam.questions.length - 1;
+
+      const pal = document.getElementById('exam-palette');
+      pal.innerHTML = exam.questions.map((item, i) => {
+        const ans = exam.answers[item.id] !== undefined;
+        const fl = !!exam.flagged[item.id];
+        const cur = i === exam.idx;
+        let bg = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        if (fl) bg = 'bg-amber-400 text-slate-900';
+        else if (ans) bg = 'bg-teal-600 text-white';
+        const ring = cur ? 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900' : '';
+        return `<button type="button" data-epal="${i}" class="epal-btn h-8 rounded-lg text-xs font-bold ${bg} ${ring}">${i + 1}</button>`;
+      }).join('');
+      pal.querySelectorAll('.epal-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          exam.idx = Number(b.dataset.epal);
+          renderExamQuestion();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function finishExam() {
+      clearInterval(exam.timerId);
+      exam.active = false;
+      document.getElementById('exam-active').classList.add('hidden');
+      document.getElementById('exam-results').classList.remove('hidden');
+
+      let correct = 0, wrong = 0, skipped = 0;
+      const secStats = {};
+      exam.questions.forEach(q => {
+        if (!secStats[q.section]) secStats[q.section] = { total: 0, correct: 0 };
+        secStats[q.section].total++;
+        const a = exam.answers[q.id];
+        if (a === undefined) skipped++;
+        else if (a === q.answer) {
+          correct++;
+          secStats[q.section].correct++;
+          state.answers[q.id] = a;
+        } else {
+          wrong++;
+          state.answers[q.id] = a;
+        }
+      });
+      saveState();
+      updateHeaderScore();
+
+      const pct = exam.questions.length ? Math.round((correct / exam.questions.length) * 100) : 0;
+      document.getElementById('exam-score-headline').textContent = `${correct} / ${exam.questions.length} (${pct}%)`;
+      document.getElementById('exam-score-sub').textContent = `Correct: ${correct} • Incorrect: ${wrong} • Skipped: ${skipped}`;
+
+      document.getElementById('exam-section-breakdown').innerHTML = Object.entries(secStats).map(([sec, st]) => {
+        const sp = Math.round((st.correct / st.total) * 100);
+        return `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 bg-slate-50 dark:bg-slate-800/50 space-y-2">
+          <div class="flex justify-between text-xs font-semibold"><span>${sec}</span><span>${st.correct}/${st.total} (${sp}%)</span></div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full bg-teal-600 rounded-full" style="width:${sp}%"></div></div>
+        </div>`;
+      }).join('');
+
+      renderExamReview();
+    }
+
+    function renderExamReview() {
+      const list = document.getElementById('exam-review-list');
+      const items = exam.questions.filter(q => {
+        if (exam.reviewFilter === 'wrong') return exam.answers[q.id] !== q.answer;
+        return true;
+      });
+      if (items.length === 0) {
+        list.innerHTML = `<p class="text-sm text-emerald-600 dark:text-emerald-400 font-semibold py-4 text-center">Perfect score! No incorrect or skipped questions.</p>`;
+        return;
+      }
+      list.innerHTML = items.map((q, idx) => {
+        const a = exam.answers[q.id];
+        const ok = a === q.answer;
+        const badge = a === undefined
+          ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Skipped</span>'
+          : ok
+            ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Correct</span>'
+            : '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">Incorrect</span>';
+        return `<div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-500">${q.section} &bull; ${q.topic}</span>
+            ${badge}
+          </div>
+          <p class="text-sm font-semibold">${idx + 1}. ${q.question}</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300">
+            Your answer: <strong>${a !== undefined ? LETTERS[a] + '. ' + q.options[a] : 'Not answered'}</strong><br/>
+            Correct answer: <strong class="text-emerald-600 dark:text-emerald-400">${LETTERS[q.answer]}. ${q.options[q.answer]}</strong>
+          </p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg">${q.explanation}</p>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== ANALYTICS ====================
+    function renderAnalytics() {
+      const total = QUESTIONS.length;
+      const answered = Object.keys(state.answers).length;
+      const correct = Object.keys(state.answers).filter(id => qById[id] && state.answers[id] === qById[id].answer).length;
+      const wrong = answered - correct;
+      const acc = answered ? Math.round((correct / answered) * 100) : 0;
+      const bmCount = Object.keys(state.bookmarks).filter(k => state.bookmarks[k]).length;
+
+      document.getElementById('analytics-kpis').innerHTML = [
+        { label: 'Total Syllabus MCQs', val: total, sub: 'Gen Micro + Imm + CVS', color: 'text-teal-600 dark:text-teal-400' },
+        { label: 'Attempted', val: `${answered}/${total}`, sub: `${Math.round((answered / total) * 100)}% coverage`, color: 'text-indigo-600 dark:text-indigo-400' },
+        { label: 'Accuracy', val: `${acc}%`, sub: `${correct} correct • ${wrong} wrong`, color: 'text-emerald-600 dark:text-emerald-400' },
+        { label: 'Bookmarked', val: bmCount, sub: 'Saved for revision', color: 'text-amber-600 dark:text-amber-400' }
+      ].map(k => `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">${k.label}</p>
+        <p class="text-2xl font-extrabold mt-1 ${k.color}">${k.val}</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">${k.sub}</p>
+      </div>`).join('');
+
+      const groups = {};
+      QUESTIONS.forEach(q => {
+        const key = `${q.section}|||${q.topic}`;
+        if (!groups[key]) groups[key] = { section: q.section, topic: q.topic, total: 0, attempted: 0, correct: 0 };
+        groups[key].total++;
+        if (state.answers[q.id] !== undefined) {
+          groups[key].attempted++;
+          if (state.answers[q.id] === q.answer) groups[key].correct++;
+        }
+      });
+
+      const wrap = document.getElementById('topic-mastery-list');
+      wrap.innerHTML = Object.values(groups).map(g => {
+        const pct = Math.round((g.correct / g.total) * 100);
+        return `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold truncate">${g.topic}</p>
+            <p class="text-[11px] text-slate-400">${g.section} &bull; ${g.attempted}/${g.total} attempted &bull; ${g.correct} correct</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="w-28 h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div class="h-full bg-teal-600 rounded-full" style="width:${pct}%"></div>
+            </div>
+            <span class="text-xs font-bold w-9 text-right">${pct}%</span>
+            <button type="button" data-jump-sec="${g.section}" data-jump-topic="${g.topic.replace(/"/g, '&quot;')}" class="jump-topic-btn px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-900/60 transition">Practice</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      wrap.querySelectorAll('.jump-topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.section = btn.dataset.jumpSec;
+          state.topic = btn.dataset.jumpTopic;
+          state.status = 'all';
+          state.search = '';
+          state.currentIdx = 0;
+          state.tab = 'practice';
+          document.getElementById('status-select').value = 'all';
+          document.getElementById('search-input').value = '';
+          renderTabs();
+          renderSectionPills();
+          renderTopicSelect();
+          renderPractice();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        renderTabs();
+      });
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    });
+
+    document.getElementById('topic-select').addEventListener('change', e => {
+      state.topic = e.target.value;
+      state.currentIdx = 0;
+      renderPractice();
+    });
+
+    document.getElementById('status-select').addEventListener('change', e => {
+      state.status = e.target.value;
+      state.currentIdx = 0;
+      renderPractice();
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      state.currentIdx = 0;
+      renderPractice();
+    });
+
+    document.getElementById('shuffle-btn').addEventListener('click', () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.currentIdx = 0;
+      renderPractice();
+      showToast('Questions shuffled');
+    });
+
+    document.getElementById('view-mode-btn').addEventListener('click', () => {
+      state.listMode = !state.listMode;
+      document.getElementById('view-mode-label').textContent = state.listMode ? 'Card View' : 'List View';
+      renderPractice();
+    });
+
+    document.getElementById('clear-filters-btn').addEventListener('click', () => {
+      state.section = 'All';
+      state.topic = 'All';
+      state.status = 'all';
+      state.search = '';
+      state.currentIdx = 0;
+      document.getElementById('status-select').value = 'all';
+      document.getElementById('search-input').value = '';
+      renderSectionPills();
+      renderTopicSelect();
+      renderPractice();
+    });
+
+    document.getElementById('prev-q-btn').addEventListener('click', () => {
+      if (state.currentIdx > 0) {
+        state.currentIdx--;
+        renderPractice();
+      }
+    });
+
+    document.getElementById('next-q-btn').addEventListener('click', () => {
+      const len = getFilteredQuestions().length;
+      if (state.currentIdx < len - 1) {
+        state.currentIdx++;
+        renderPractice();
+      }
+    });
+
+    document.getElementById('reveal-btn').addEventListener('click', () => {
+      const q = getFilteredQuestions()[state.currentIdx];
+      if (q) {
+        state.revealed[q.id] = true;
+        renderPractice();
+      }
+    });
+
+    document.getElementById('bookmark-btn').addEventListener('click', () => {
+      const q = getFilteredQuestions()[state.currentIdx];
+      if (!q) return;
+      state.bookmarks[q.id] = !state.bookmarks[q.id];
+      if (!state.bookmarks[q.id]) delete state.bookmarks[q.id];
+      saveState();
+      renderPractice();
+      showToast(state.bookmarks[q.id] ? 'Bookmarked for revision' : 'Bookmark removed');
+    });
+
+    // Exam controls
+    document.getElementById('start-exam-btn').addEventListener('click', startExam);
+    document.getElementById('exam-prev-btn').addEventListener('click', () => {
+      if (exam.idx > 0) { exam.idx--; renderExamQuestion(); }
+    });
+    document.getElementById('exam-next-btn').addEventListener('click', () => {
+      if (exam.idx < exam.questions.length - 1) { exam.idx++; renderExamQuestion(); }
+    });
+    document.getElementById('exam-clear-btn').addEventListener('click', () => {
+      const q = exam.questions[exam.idx];
+      if (q) { delete exam.answers[q.id]; renderExamQuestion(); }
+    });
+    document.getElementById('exam-flag-btn').addEventListener('click', () => {
+      const q = exam.questions[exam.idx];
+      if (q) { exam.flagged[q.id] = !exam.flagged[q.id]; renderExamQuestion(); }
+    });
+    document.getElementById('exam-submit-trigger').addEventListener('click', () => {
+      const unanswered = exam.questions.length - Object.keys(exam.answers).length;
+      openModal(
+        'Submit Mock Test?',
+        unanswered > 0
+          ? `You have ${unanswered} unanswered question(s). Submit and view your score now?`
+          : 'All questions answered. Submit and view your score now?',
+        finishExam,
+        'Submit Test'
+      );
+    });
+    document.getElementById('exam-new-btn').addEventListener('click', () => {
+      document.getElementById('exam-results').classList.add('hidden');
+      document.getElementById('exam-setup').classList.remove('hidden');
+    });
+    document.querySelectorAll('.rev-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        exam.reviewFilter = btn.dataset.reviewFilter;
+        document.querySelectorAll('.rev-filter-btn').forEach(b => {
+          const active = b.dataset.reviewFilter === exam.reviewFilter;
+          b.className = 'rev-filter-btn px-3 py-1 rounded-lg text-xs font-semibold ' +
+            (active ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300');
+        });
+        renderExamReview();
+      });
+    });
+
+    // Analytics quick actions
+    document.getElementById('practice-wrong-btn').addEventListener('click', () => {
+      state.section = 'All'; state.topic = 'All'; state.status = 'wrong'; state.search = ''; state.currentIdx = 0; state.tab = 'practice';
+      document.getElementById('status-select').value = 'wrong';
+      document.getElementById('search-input').value = '';
+      renderTabs(); renderSectionPills(); renderTopicSelect(); renderPractice();
+    });
+    document.getElementById('practice-bookmarks-btn').addEventListener('click', () => {
+      state.section = 'All'; state.topic = 'All'; state.status = 'bookmarked'; state.search = ''; state.currentIdx = 0; state.tab = 'practice';
+      document.getElementById('status-select').value = 'bookmarked';
+      document.getElementById('search-input').value = '';
+      renderTabs(); renderSectionPills(); renderTopicSelect(); renderPractice();
+    });
+    document.getElementById('reset-progress-trigger').addEventListener('click', () => {
+      openModal(
+        'Reset All Progress?',
+        'This will clear all saved answers and bookmarks across all 183 MCQs.',
+        () => {
+          state.answers = {};
+          state.bookmarks = {};
+          state.revealed = {};
+          saveState();
+          renderAnalytics();
+          updateHeaderScore();
+          showToast('Progress cleared');
+        },
+        'Reset Everything',
+        true
+      );
+    });
+
+    // Modal wiring
+    document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      const cb = modalCallback;
+      closeModal();
+      if (cb) cb();
+    });
+
+    // Keyboard shortcuts in Practice Card mode
+    document.addEventListener('keydown', e => {
+      if (state.tab !== 'practice' || state.listMode) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (!document.getElementById('confirm-modal').classList.contains('hidden')) return;
+      const filtered = getFilteredQuestions();
+      const q = filtered[state.currentIdx];
+      if (!q) return;
+
+      const k = e.key.toLowerCase();
+      if (k === 'arrowright' || k === 'n') {
+        if (state.currentIdx < filtered.length - 1) { state.currentIdx++; renderPractice(); }
+      } else if (k === 'arrowleft' || k === 'p') {
+        if (state.currentIdx > 0) { state.currentIdx--; renderPractice(); }
+      } else if (k === 'b') {
+        document.getElementById('bookmark-btn').click();
+      } else {
+        const letterIdx = ['a', 'b', 'c', 'd', 'e'].indexOf(k);
+        const numIdx = ['1', '2', '3', '4', '5'].indexOf(k);
+        const pick = letterIdx >= 0 ? letterIdx : numIdx;
+        if (pick >= 0 && pick < q.options.length) {
+          state.answers[q.id] = pick;
+          saveState();
+          renderPractice();
+        }
+      }
+    });
+
+    // Boot
+    loadState();
+    renderTabs();
+    renderSectionPills();
+    renderTopicSelect();
+    renderPractice();
+  </script>
+</body>
+</html>
